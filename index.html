@@ -1344,6 +1344,20 @@ video {
         .gemini-key-field { display: block; width: 100%; margin-top: .5rem; padding: .65rem .8rem; border: 1px solid #3f3f52; border-radius: .75rem; background: #16161d; color: #fff; }
         .gemini-key-help { margin-top: .4rem; font-size: .875rem; color: #a1a1aa; }
         .gemini-key-help a { color: #a5b4fc; text-decoration: underline; overflow-wrap: anywhere; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .file-import-panel { display: grid; gap: .75rem; padding: 1.25rem; border: 1px solid #6366f1; border-radius: 1rem; background: #191933; }
+        .file-import-panel h2 { color: #fff; font-size: 1.25rem; font-weight: 700; }
+        .file-import-panel p { color: #c4c4d4; font-size: .875rem; }
+        .file-import-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1rem; border-radius: .75rem; background: #4f46e5; color: white; font-weight: 600; cursor: pointer; }
+        .file-import-button:hover { background: #4338ca; }
+        .file-import-button:focus-within, .file-import-button:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+        .file-import-button[hidden], #mcqContinue[hidden] { display: none; }
+        .mcq-options { display: grid; gap: .6rem; }
+        .mcq-option { display: flex; align-items: center; gap: .75rem; min-height: 44px; padding: .75rem; border: 1px solid #3f3f52; border-radius: .75rem; color: #e4e4e7; cursor: pointer; overflow-wrap: anywhere; }
+        .mcq-option input { flex: none; accent-color: #818cf8; }
+        #mcqFeedback { margin: .75rem 0; color: #c4c4d4; white-space: pre-wrap; }
+        @media (min-width: 640px) { .file-import-panel { grid-template-columns: 1fr auto; align-items: center; } }
+        @media (max-width: 640px) { .file-import-button { width: 100%; } .file-import-panel { padding: 1rem; } }
     </style>
 </head>
 <body class="bg-surface-950 text-zinc-100 antialiased selection:bg-accent-500/30 selection:text-white">
@@ -1382,6 +1396,15 @@ video {
                     <label class="block text-sm font-medium text-zinc-300 mb-1.5">Эталонный ответ <span class="text-rose-400">*</span></label>
                     <textarea id="inputAnswerText" rows="4" required placeholder="Краткий и понятный ответ..." class="w-full rounded-xl bg-surface-900 border border-surface-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition"></textarea>
                 </div>
+                <div>
+                    <label for="inputOptions" class="block text-sm font-medium text-zinc-300 mb-1.5">Варианты ответа для теста</label>
+                    <textarea id="inputOptions" rows="3" placeholder="По одному варианту на строку. Для билета оставьте пустым." class="w-full rounded-xl bg-surface-900 border border-surface-700 px-3.5 py-2.5 text-white"></textarea>
+                    <p class="gemini-key-help">Для теста укажите в эталонном ответе точный текст правильного варианта или его букву.</p>
+                </div>
+                <div>
+                    <label for="inputExplanation" class="block text-sm font-medium text-zinc-300 mb-1.5">Пояснение</label>
+                    <textarea id="inputExplanation" rows="2" class="w-full rounded-xl bg-surface-900 border border-surface-700 px-3.5 py-2.5 text-white"></textarea>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-zinc-300 mb-1.5">Тема / Категория</label>
@@ -1419,17 +1442,18 @@ video {
             </div>
 
             <div class="bg-surface-900 border border-surface-700/80 rounded-xl p-3.5 mb-4 text-xs text-zinc-300 space-y-1.5">
-                <p class="font-medium text-zinc-100">Поддерживаемые форматы:</p>
+                <p class="font-medium text-zinc-100">Форматы вопросов</p>
                 <p>• <code class="bg-surface-800 px-1.5 py-0.5 rounded text-accent-400">Вопрос | Ответ | Категория</code> (один вопрос на строку; категория необязательна)</p>
                 <p>• <code class="bg-surface-800 px-1.5 py-0.5 rounded text-accent-400">В: ...</code> и на следующей строке <code class="bg-surface-800 px-1.5 py-0.5 rounded text-accent-400">О: ...</code> (или <code class="bg-surface-800 px-1.5 py-0.5 rounded">Q:</code> / <code class="bg-surface-800 px-1.5 py-0.5 rounded">A:</code>)</p>
-                <p>• Файлы <code class="bg-surface-800 px-1.5 py-0.5 rounded text-emerald-400">.txt</code>, <code class="bg-surface-800 px-1.5 py-0.5 rounded text-emerald-400">.csv</code> и <code class="bg-surface-800 px-1.5 py-0.5 rounded text-emerald-400">.json</code></p>
+                <p>• Тесты в таблице с заголовками «Вопрос | Вариант A | B | C | D | Правильный ответ | Тема | Пояснение». В ответе укажите букву или текст варианта.</p>
+                <p>• PDF с текстом, DOCX, XLSX, XLS, CSV, TXT и JSON. Проверьте распознанные вопросы в поле ниже.</p>
             </div>
 
             <div class="mb-4">
                 <label class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl border border-dashed border-surface-700 hover:border-accent-500 bg-surface-900/50 hover:bg-surface-800/50 text-sm text-zinc-300 cursor-pointer transition">
                     <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                    <span>Выбрать файл (.txt, .csv, .json)</span>
-                    <input type="file" id="bulkFileInput" accept=".txt,.csv,.json" class="hidden">
+                    <span>Выбрать файл</span>
+                    <input type="file" id="bulkFileInput" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.json" class="hidden">
                 </label>
             </div>
 
@@ -1494,6 +1518,17 @@ video {
         <!-- ВКЛАДКА 1: БАНК ВОПРОСОВ                                  -->
         <!-- ========================================================= -->
         <section id="tab-bank" class="tab-panel fade-in space-y-6">
+            <div class="file-import-panel">
+                <div>
+                    <h2>Импорт вопросов из файла</h2>
+                    <p>PDF, DOCX, Excel, CSV, TXT или JSON. Поддерживаются билеты и тесты с вариантами ответа.</p>
+                </div>
+                <label class="file-import-button" for="documentImportInput">
+                    Выбрать файл
+                    <input id="documentImportInput" type="file" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.json" class="visually-hidden">
+                </label>
+                <p id="documentImportStatus" role="status" aria-live="polite"></p>
+            </div>
             <!-- Панель действий -->
             <div class="bg-surface-900 border border-surface-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2.5">
@@ -1692,13 +1727,13 @@ video {
                     <h2 id="quizQuestionText" class="text-xl sm:text-2xl font-bold text-white leading-snug"></h2>
 
                     <!-- Поле для своего ответа -->
-                    <div class="space-y-2">
+                    <div id="openAnswerArea" class="space-y-2">
                         <label for="userAnswerInput" class="block text-xs font-medium text-zinc-400">Ваш ответ (необязательно — можно сразу показать эталон)</label>
                         <textarea id="userAnswerInput" rows="3" placeholder="Напишите, как вы понимаете ответ..." class="w-full rounded-xl bg-surface-950 border border-surface-700 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition"></textarea>
                     </div>
 
                     <!-- Кнопки проверки / показа ответа -->
-                    <div class="flex flex-wrap gap-3">
+                    <div id="openAnswerActions" class="flex flex-wrap gap-3">
                         <button id="showAnswerBtn" class="px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white text-sm font-medium transition">
                             Показать ответ
                         </button>
@@ -1706,6 +1741,11 @@ video {
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                             Проверить ответ с ИИ
                         </button>
+                    </div>
+                    <div id="mcqArea" class="hidden mcq-area">
+                        <div id="mcqOptions" class="mcq-options"></div>
+                        <p id="mcqFeedback" role="status" aria-live="polite"></p>
+                        <button id="mcqContinue" type="button" class="file-import-button" hidden>Дальше</button>
                     </div>
 
                     <!-- Разбор от ИИ -->
@@ -2057,6 +2097,8 @@ video {
             document.getElementById('inputAnswerText').value = editItem ? editItem.answer : '';
             document.getElementById('inputCategory').value = editItem ? (editItem.category || '') : '';
             document.getElementById('inputDifficulty').value = editItem ? (editItem.difficulty || 'средний') : 'средний';
+            document.getElementById('inputOptions').value = (editItem?.options || []).join('\n');
+            document.getElementById('inputExplanation').value = editItem?.explanation || '';
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -2099,13 +2141,20 @@ video {
             const answer = document.getElementById('inputAnswerText').value.trim();
             const category = document.getElementById('inputCategory').value.trim() || 'Без темы';
             const difficulty = document.getElementById('inputDifficulty').value;
+            const options = document.getElementById('inputOptions').value.split(/\r?\n/).map(v => v.trim()).filter(Boolean);
+            const explanation = document.getElementById('inputExplanation').value.trim();
 
             if (!question || !answer) return;
+            const normalized = normalizeImportedQuestion({ question, answer, category, difficulty, options, explanation });
+            if (options.length === 1 || !normalized) {
+                showToast('Для теста нужны минимум два варианта и правильный ответ из их списка.', 'warning');
+                return;
+            }
 
             if (id) {
                 const idx = questions.findIndex(q => q.id === id);
                 if (idx !== -1) {
-                    questions[idx] = { ...questions[idx], question, answer, category, difficulty };
+                    questions[idx] = { ...normalized, id };
                     showToast('Вопрос обновлён', 'success');
                 }
             } else {
@@ -2113,7 +2162,7 @@ video {
                     showToast(`Нельзя добавить больше ${MAX_QUESTIONS} вопросов.`, 'warning');
                     return;
                 }
-                questions.unshift({ id: generateId(), question, answer, category, difficulty });
+                questions.unshift(normalized);
                 showToast('Вопрос добавлен', 'success');
             }
             saveData();
@@ -2124,6 +2173,255 @@ video {
         // =========================================================================
         // МАССОВАЯ ЗАГРУЗКА (TXT / CSV / JSON / ТЕКСТ)
         // =========================================================================
+        function normalizeImportedQuestion(item) {
+            if (!item || typeof item !== 'object') return null;
+            const question = String(item.question || item.q || item['Вопрос'] || '').trim();
+            let options = item.options || item.choices || item.variants || [];
+            if (!Array.isArray(options) && options && typeof options === 'object') options = Object.values(options);
+            options = Array.isArray(options) ? options.map(v => String(v ?? '').trim()).filter(Boolean) : [];
+            let answer = String(item.answer ?? item.a ?? item.correctAnswer ?? item.correct ?? '').trim();
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'А', 'Б', 'В', 'Г', 'Д', 'Е'];
+            if (options.length >= 2) {
+                let index = Number.isInteger(item.correctIndex) ? item.correctIndex : -1;
+                if (index < 0 && options.includes(answer)) index = options.indexOf(answer);
+                if (index < 0 && /^[A-FА-Еa-fа-е][.)]?$/.test(answer)) {
+                    const letter = answer[0].toUpperCase();
+                    index = letters.indexOf(letter);
+                    if (index >= 6) index -= 6;
+                }
+                if (index < 0 && /^[1-6]$/.test(answer)) index = Number(answer) - 1;
+                if (index >= 0 && index < options.length) answer = options[index];
+                if (!options.includes(answer)) return null;
+            } else {
+                options = [];
+            }
+            if (!question || !answer) return null;
+            const result = {
+                id: generateId(), question, answer,
+                category: String(item.category || item.c || item.topic || 'Без темы').trim() || 'Без темы',
+                difficulty: ['лёгкий', 'средний', 'сложный'].includes(item.difficulty || item.d) ? (item.difficulty || item.d) : 'средний',
+                type: options.length ? 'mcq' : 'open'
+            };
+            if (options.length) result.options = options;
+            if (item.explanation) result.explanation = String(item.explanation).trim();
+            return result;
+        }
+
+        function importHeader(value) {
+            return String(value ?? '').toLowerCase().trim().replace(/ё/g, 'е').replace(/[\s_\-/:.]+/g, '');
+        }
+
+        function parseImportRows(rows) {
+            const qNames = ['вопрос', 'вопросы', 'текствопроса', 'question', 'questions', 'q'];
+            const aNames = ['ответ', 'ответы', 'правильныйответ', 'правильныйвариант', 'правильный', 'answer', 'correctanswer', 'correct'];
+            const cNames = ['тема', 'категория', 'темакатегория', 'темапояснение', 'topic', 'category'];
+            const eNames = ['пояснение', 'объяснение', 'explanation', 'пояснениe'];
+            const optionIndex = h => {
+                const match = h.match(/^(?:вариант|option|choice|ответ)?([a-fа-е1-6])$/);
+                if (!match) return -1;
+                const ch = match[1];
+                if (/^[1-6]$/.test(ch)) return Number(ch) - 1;
+                const latin = 'abcdef'.indexOf(ch);
+                return latin >= 0 ? latin : 'абвгде'.indexOf(ch);
+            };
+            const cleanRows = rows.filter(row => Array.isArray(row) && row.some(v => String(v ?? '').trim()));
+            const headerAt = cleanRows.findIndex(row => row.some(v => qNames.includes(importHeader(v))));
+            if (headerAt < 0) return [];
+            const headers = cleanRows[headerAt].map(importHeader);
+            const qi = headers.findIndex(h => qNames.includes(h));
+            let ai = headers.findIndex(h => aNames.includes(h));
+            if (ai < 0 && headers.filter(h => /^[b-fб-ед1-6]$/.test(h)).length === 0) ai = headers.indexOf('a');
+            const ci = headers.findIndex(h => cNames.includes(h));
+            const ei = headers.findIndex(h => eNames.includes(h));
+            const di = headers.findIndex(h => ['сложность', 'difficulty'].includes(h));
+            const optionCols = headers.map((h, i) => ({ index: optionIndex(h), column: i }))
+                .filter(v => v.index >= 0 && v.column !== qi && v.column !== ai)
+                .sort((a, b) => a.index - b.index);
+            return cleanRows.slice(headerAt + 1).map(row => {
+                const cell = i => i < 0 ? '' : String(row[i] ?? '').trim();
+                const combined = ci >= 0 && headers[ci] === 'темапояснение' ? cell(ci).split(/\n|\s+\|\s+/) : null;
+                return normalizeImportedQuestion({
+                    question: cell(qi), answer: cell(ai), category: combined ? combined[0] : cell(ci), difficulty: cell(di),
+                    explanation: cell(ei) || (combined ? combined.slice(1).join(' ') : ''),
+                    options: optionCols.map(v => cell(v.column)).filter(Boolean)
+                });
+            }).filter(Boolean);
+        }
+
+        function parseUnheadedImportRows(rows) {
+            const candidates = rows.filter(row => Array.isArray(row) && row.some(v => String(v ?? '').trim()));
+            if (!candidates.length) return [];
+            if (candidates.every(row => row.length >= 2 && row.length <= 4)) {
+                return candidates.map(row => normalizeImportedQuestion({
+                    question: row[0], answer: row[1], category: row[2], explanation: row[3]
+                })).filter(Boolean);
+            }
+            if (candidates.some(row => row.length !== 6 && row.length !== 7)) return [];
+            const parsed = candidates.map(row => normalizeImportedQuestion({
+                question: row[0], options: row.slice(1, 5), answer: row[5], category: row[6]
+            }));
+            return parsed.every(Boolean) ? parsed : [];
+        }
+
+        function splitImportLine(line, delimiter) {
+            const cells = [];
+            let cell = '', quoted = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (quoted && line[i + 1] === '"') { cell += '"'; i++; }
+                    else quoted = !quoted;
+                } else if (ch === delimiter && !quoted) { cells.push(cell.trim()); cell = ''; }
+                else cell += ch;
+            }
+            cells.push(cell.trim());
+            return cells;
+        }
+
+        function parseDocumentText(text) {
+            const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(v => v.trim()).filter(Boolean);
+            for (const delimiter of ['|', '\t', ';', ',']) {
+                const rows = lines.map(line => splitImportLine(line, delimiter));
+                const parsed = parseImportRows(rows);
+                if (parsed.length) return parsed;
+                const unheaded = parseUnheadedImportRows(rows);
+                if (unheaded.length) return unheaded;
+            }
+            const result = [];
+            let current = null;
+            const flush = () => {
+                if (!current) return;
+                const normalized = normalizeImportedQuestion(current);
+                if (normalized) result.push(normalized);
+                current = null;
+            };
+            for (const line of lines) {
+                const q = line.match(/^(?:(?:вопрос|question|билет)\s*\d*|в|q)\s*[:.\-]\s*(.+)$/i)
+                    || line.match(/^\d+[.)]\s+(.+)$/);
+                const a = line.match(/^(?:правильный\s*ответ|ответ|answer|correct(?:\s*answer)?|a|о)\s*[:\-]\s*(.+)$/i);
+                const opt = line.match(/^(?:вариант\s*)?([A-Fa-fА-Еа-е1-6])[.):\]\-]\s+(.+)$/);
+                const category = line.match(/^(?:тема|категория|topic|category)\s*[:\-]\s*(.+)$/i);
+                const explanation = line.match(/^(?:пояснение|объяснение|explanation)\s*[:\-]\s*(.+)$/i);
+                if (q) { flush(); current = { question: q[1], options: [] }; }
+                else if (a && current) current.answer = a[1];
+                else if (opt && current) current.options.push(opt[2]);
+                else if (category && current) current.category = category[1];
+                else if (explanation && current) current.explanation = explanation[1];
+                else if (current && !current.answer && !current.options.length) current.question += ' ' + line;
+            }
+            flush();
+            return result.length ? result : parseBulkText(text);
+        }
+
+        const importLibraries = new Map();
+        function loadImportScript(url) {
+            if (!importLibraries.has(url)) {
+                const promise = new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = url;
+                    script.onload = resolve;
+                    script.onerror = () => { script.remove(); reject(new Error('Не удалось загрузить библиотеку импорта.')); };
+                    document.head.appendChild(script);
+                }).catch(error => { importLibraries.delete(url); throw error; });
+                importLibraries.set(url, promise);
+            }
+            return importLibraries.get(url);
+        }
+
+        async function readDocumentQuestions(file) {
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (ext === 'json') {
+                const data = JSON.parse(await file.text());
+                const rows = Array.isArray(data) ? data : (data.questions || [data]);
+                return rows.map(normalizeImportedQuestion).filter(Boolean);
+            }
+            if (ext === 'txt') return parseDocumentText(await file.text());
+            if (['xlsx', 'xls', 'csv'].includes(ext)) {
+                await loadImportScript('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');
+                const data = ext === 'csv' ? await file.text() : await file.arrayBuffer();
+                const book = XLSX.read(data, { type: ext === 'csv' ? 'string' : 'array' });
+                return book.SheetNames.flatMap(name => {
+                    const rows = XLSX.utils.sheet_to_json(book.Sheets[name], { header: 1, defval: '' });
+                    const headed = parseImportRows(rows);
+                    return headed.length ? headed : parseUnheadedImportRows(rows);
+                });
+            }
+            if (ext === 'docx') {
+                await loadImportScript('https://cdn.jsdelivr.net/npm/mammoth@1.9.1/mammoth.browser.min.js');
+                const extracted = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+                const parsed = parseDocumentText(extracted.value);
+                if (parsed.length) return parsed;
+                const html = await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+                const doc = new DOMParser().parseFromString(html.value, 'text/html');
+                return Array.from(doc.querySelectorAll('table')).flatMap(table => parseImportRows(
+                    Array.from(table.rows, row => Array.from(row.cells, cell => cell.textContent.trim()))
+                ));
+            }
+            if (ext === 'pdf') {
+                const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+                const pdfjs = await import(base + 'pdf.mjs');
+                pdfjs.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.mjs';
+                const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+                const pages = [], tableRows = [];
+                try {
+                    for (let n = 1; n <= pdf.numPages; n++) {
+                        const page = await pdf.getPage(n);
+                        const content = await page.getTextContent();
+                        let text = '', lastY = null;
+                        const lines = [];
+                        for (const part of content.items) {
+                            if (!('str' in part)) continue;
+                            const y = part.transform[5];
+                            const line = lines.find(row => Math.abs(row.y - y) <= 3);
+                            if (line) line.parts.push(part);
+                            else lines.push({ y, parts: [part] });
+                            if (lastY !== null && Math.abs(y - lastY) > 3 && !text.endsWith('\n')) text += '\n';
+                            text += part.str + (part.hasEOL ? '\n' : ' ');
+                            lastY = y;
+                        }
+                        pages.push(text);
+                        for (const line of lines.sort((a, b) => b.y - a.y)) {
+                            const cells = [];
+                            let end = null;
+                            for (const part of line.parts.sort((a, b) => a.transform[4] - b.transform[4])) {
+                                const x = part.transform[4];
+                                if (end === null || x - end > 12) cells.push(part.str);
+                                else cells[cells.length - 1] += ' ' + part.str;
+                                end = x + part.width;
+                            }
+                            tableRows.push(cells.map(cell => cell.trim()));
+                        }
+                    }
+                } finally { await pdf.destroy(); }
+                const tableQuestions = parseImportRows(tableRows);
+                return tableQuestions.length ? tableQuestions : parseDocumentText(pages.join('\n'));
+            }
+            throw new Error('Неподдерживаемый формат файла.');
+        }
+
+        document.getElementById('documentImportInput').addEventListener('change', async event => {
+            const file = event.target.files[0];
+            if (!file) return;
+            const status = document.getElementById('documentImportStatus');
+            status.textContent = 'Читаем файл…';
+            event.target.disabled = true;
+            try {
+                const items = await readDocumentQuestions(file);
+                if (!items.length) throw new Error('Вопросы не распознаны. Проверьте заголовки столбцов или формат «В: … / О: …». Для сканов нужен текстовый PDF.');
+                document.getElementById('bulkTextarea').value = JSON.stringify(items, null, 2);
+                document.getElementById('bulkRemainingCount').textContent = Math.max(0, MAX_QUESTIONS - questions.length);
+                bulkModal.classList.remove('hidden');
+                bulkModal.classList.add('flex');
+                status.textContent = `Распознано вопросов: ${items.length}. Проверьте их перед добавлением.`;
+            } catch (error) {
+                status.textContent = 'Ошибка импорта. ' + (error.message || 'Попробуйте другой файл.');
+                showToast('Не удалось импортировать файл.', 'error');
+            } finally {
+                event.target.disabled = false;
+                event.target.value = '';
+            }
+        });
+
         function parseBulkText(rawText) {
             const trimmed = rawText.trim();
             if (!trimmed) return [];
@@ -2132,14 +2430,8 @@ video {
             if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
                 try {
                     const parsed = JSON.parse(trimmed);
-                    const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
-                    return arr.map(item => ({
-                        id: generateId(),
-                        question: String(item.question || item.q || '').trim(),
-                        answer: String(item.answer || item.a || '').trim(),
-                        category: String(item.category || item.c || 'Без темы').trim(),
-                        difficulty: ['лёгкий', 'средний', 'сложный'].includes(item.difficulty || item.d) ? (item.difficulty || item.d) : 'средний'
-                    })).filter(i => i.question && i.answer);
+                    const arr = Array.isArray(parsed) ? parsed : (parsed.questions || [parsed]);
+                    return arr.map(normalizeImportedQuestion).filter(Boolean);
                 } catch (e) { /* переходим к текстовому парсингу */ }
             }
 
@@ -2214,16 +2506,19 @@ video {
                 `В: Что такое переменная?\nО: Именованная область памяти для хранения значения.`;
         });
 
-        document.getElementById('bulkFileInput').addEventListener('change', (e) => {
+        document.getElementById('bulkFileInput').addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                document.getElementById('bulkTextarea').value = reader.result;
-                showToast(`Файл «${file.name}» загружен в поле`, 'info');
-            };
-            reader.readAsText(file);
-            e.target.value = '';
+            try {
+                const items = await readDocumentQuestions(file);
+                if (!items.length) throw new Error('Вопросы не распознаны.');
+                document.getElementById('bulkTextarea').value = JSON.stringify(items, null, 2);
+                showToast(`Распознано вопросов: ${items.length}`, 'info');
+            } catch (error) {
+                showToast(error.message || 'Ошибка чтения файла.', 'error');
+            } finally {
+                e.target.value = '';
+            }
         });
 
         document.getElementById('submitBulkBtn').addEventListener('click', () => {
@@ -2500,8 +2795,44 @@ video {
             diffEl.className = `px-2.5 py-1 rounded-lg border text-xs font-medium ${getDifficultyBadge(item.difficulty)}`;
 
             document.getElementById('quizQuestionText').textContent = item.question;
-            document.getElementById('quizAnswerText').textContent = item.answer;
+            document.getElementById('quizAnswerText').textContent = item.answer + (item.explanation ? '\n\n' + item.explanation : '');
             document.getElementById('userAnswerInput').value = '';
+
+            const isMcq = Array.isArray(item.options) && item.options.length >= 2;
+            document.getElementById('openAnswerArea').classList.toggle('hidden', isMcq);
+            document.getElementById('openAnswerActions').classList.toggle('hidden', isMcq);
+            const mcq = document.getElementById('mcqArea');
+            mcq.classList.toggle('hidden', !isMcq);
+            const options = document.getElementById('mcqOptions');
+            const feedback = document.getElementById('mcqFeedback');
+            const next = document.getElementById('mcqContinue');
+            options.replaceChildren();
+            feedback.textContent = '';
+            next.hidden = true;
+            next.onclick = null;
+            if (isMcq) {
+                item.options.forEach((option, index) => {
+                    const label = document.createElement('label');
+                    label.className = 'mcq-option';
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = 'mcqChoice';
+                    radio.value = option;
+                    const caption = document.createElement('span');
+                    caption.textContent = String.fromCharCode(65 + index) + '. ' + option;
+                    label.append(radio, caption);
+                    options.appendChild(label);
+                    radio.addEventListener('change', () => {
+                        const correct = option === item.answer;
+                        document.getElementById('userAnswerInput').value = option;
+                        options.querySelectorAll('input').forEach(input => { input.disabled = true; });
+                        feedback.textContent = (correct ? 'Верно!' : 'Неверно. Правильный ответ — ' + item.answer) +
+                            (item.explanation ? '\n' + item.explanation : '');
+                        next.hidden = false;
+                        next.onclick = () => document.querySelector('.rate-btn[data-rate="' + (correct ? 'correct' : 'wrong') + '"]').click();
+                    });
+                });
+            }
 
             document.getElementById('referenceAnswerBox').classList.add('hidden');
             document.getElementById('selfRateBox').classList.add('hidden');
