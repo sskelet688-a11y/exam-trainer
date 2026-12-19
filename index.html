@@ -1358,6 +1358,14 @@ video {
         #mcqFeedback { margin: .75rem 0; color: #c4c4d4; white-space: pre-wrap; }
         @media (min-width: 640px) { .file-import-panel { grid-template-columns: 1fr auto; align-items: center; } }
         @media (max-width: 640px) { .file-import-button { width: 100%; } .file-import-panel { padding: 1rem; } }
+        .quick-start { display: grid; gap: .8rem; padding: 1.25rem; border: 1px solid #6366f1; border-radius: 1rem; background: #191933; }
+        .quick-start h2 { color: #fff; font-size: 1.25rem; font-weight: 700; }
+        .quick-start p { color: #c4c4d4; font-size: .875rem; }
+        .quick-start-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+        .quick-start-actions button { min-height: 48px; padding: .65rem 1rem; border: 1px solid #6366f1; border-radius: .75rem; background: #4f46e5; color: #fff; font-weight: 600; line-height: 1.3; }
+        .quick-start-actions button + button { background: #272743; }
+        .quick-start-actions button:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+        @media (max-width: 640px) { .quick-start { padding: 1rem; } .quick-start-actions { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body class="bg-surface-950 text-zinc-100 antialiased selection:bg-accent-500/30 selection:text-white">
@@ -1518,6 +1526,14 @@ video {
         <!-- ВКЛАДКА 1: БАНК ВОПРОСОВ                                  -->
         <!-- ========================================================= -->
         <section id="tab-bank" class="tab-panel fade-in space-y-6">
+            <div class="quick-start">
+                <h2>Быстрый старт</h2>
+                <div class="quick-start-actions">
+                    <button type="button" id="startMcqBtn">Начать тест (с вариантами)</button>
+                    <button type="button" id="startOpenBtn">Начать билеты (открытые вопросы)</button>
+                </div>
+                <p>Используются вопросы из банка. Если нужного типа нет, откроются демо-вопросы.</p>
+            </div>
             <div class="file-import-panel">
                 <div>
                     <h2>Импорт вопросов из файла</h2>
@@ -1826,6 +1842,26 @@ video {
         const SETTINGS_KEY = 'qb_trainer_settings_v1';
         
 
+        const STARTER_QUESTIONS = [
+            { id: 'starter_mcq_1', type: 'mcq', question: 'Что делает планировщик операционной системы?', options: ['Выбирает задачу для выполнения на процессоре', 'Хранит файлы на диске', 'Компилирует программы', 'Показывает рабочий стол'], answer: 'Выбирает задачу для выполнения на процессоре', category: 'ОС — Планирование', difficulty: 'лёгкий', explanation: 'Планировщик выбирает готовую задачу с учётом алгоритма планирования.' },
+            { id: 'starter_mcq_2', type: 'mcq', question: 'Чем поток отличается от процесса?', options: ['Потоки одного процесса обычно разделяют его память', 'У потока всегда отдельное адресное пространство', 'Процесс не может содержать потоки', 'Поток всегда работает на отдельном процессоре'], answer: 'Потоки одного процесса обычно разделяют его память', category: 'ОС — Процессы', difficulty: 'лёгкий', explanation: 'У каждого потока есть собственный стек и состояние выполнения.' },
+            { id: 'starter_mcq_3', type: 'mcq', question: 'Что необходимо для обычного бинарного поиска?', options: ['Отсортированная последовательность', 'Только отрицательные числа', 'Двусвязный список', 'Отсутствие повторов'], answer: 'Отсортированная последовательность', category: 'Алгоритмы — Поиск', difficulty: 'лёгкий', explanation: 'Порядок позволяет после сравнения отбросить половину диапазона.' },
+            { id: 'starter_mcq_4', type: 'mcq', question: 'Какова сложность бинарного поиска в худшем случае?', options: ['O(n²)', 'O(log n)', 'O(n)', 'O(2ⁿ)'], answer: 'O(log n)', category: 'Алгоритмы — Поиск', difficulty: 'средний', explanation: 'На каждом шаге диапазон поиска уменьшается примерно вдвое.' },
+            { id: 'starter_mcq_5', type: 'mcq', question: 'Какой принцип использует стек?', options: ['FIFO', 'Случайный порядок', 'LIFO', 'Сначала самый маленький элемент'], answer: 'LIFO', category: 'Структуры данных', difficulty: 'лёгкий', explanation: 'Последний добавленный элемент извлекается первым.' },
+            { id: 'starter_open_1', type: 'open', question: 'Что такое виртуальная память?', answer: 'Механизм управления памятью, который предоставляет процессу виртуальное адресное пространство и отображает его на физическую память и другие источники данных.', category: 'ОС — Память', difficulty: 'средний' },
+            { id: 'starter_open_2', type: 'open', question: 'Как работает сортировка слиянием?', answer: 'Последовательность делят на части, сортируют их и сливают в отсортированную последовательность. Сложность составляет O(n log n).', category: 'Алгоритмы — Сортировка', difficulty: 'средний' }
+        ];
+
+        function createStarterQuestions() {
+            return STARTER_QUESTIONS.map(item => ({
+                ...item, ...(item.options ? { options: [...item.options] } : {})
+            }));
+        }
+
+        function isMcqQuestion(item) {
+            return Array.isArray(item.options) && item.options.length >= 2;
+        }
+
         // Демо-база по ОС и алгоритмам
         const DEMO_QUESTIONS = [
             { q: "Что такое операционная система (ОС)?", a: "Главная программа компьютера, которая управляет железом и помогает пользователю и другим программам им пользоваться.", c: "ОС — Основы", d: "лёгкий" },
@@ -1927,11 +1963,22 @@ video {
         function loadData() {
             try {
                 const rawQ = localStorage.getItem(STORAGE_KEY);
-                if (rawQ) questions = JSON.parse(rawQ) || [];
+                if (rawQ === null) {
+                    questions = createStarterQuestions();
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(questions)); }
+                    catch (e) { /* Демо доступно в текущем сеансе. */ }
+                } else {
+                    const saved = JSON.parse(rawQ);
+                    questions = Array.isArray(saved) ? saved : [];
+                }
+            } catch (e) {
+                questions = createStarterQuestions();
+            }
+            try {
                 const rawS = localStorage.getItem(SETTINGS_KEY);
                 if (rawS) settings = { ...settings, ...JSON.parse(rawS) };
             } catch (e) {
-                questions = [];
+                /* Оставляем настройки по умолчанию. */
             }
         }
 
@@ -2840,6 +2887,15 @@ video {
         }
 
         document.getElementById('startQuizBtn').addEventListener('click', () => startQuiz());
+
+        function startQuickQuiz(wantMcq) {
+            let pool = questions.filter(item => isMcqQuestion(item) === wantMcq);
+            if (!pool.length) pool = createStarterQuestions().filter(item => isMcqQuestion(item) === wantMcq);
+            const count = Math.min(pool.length, Math.max(1, parseInt(settings.quizCount, 10) || 20));
+            startQuiz(shuffle(pool).slice(0, count));
+        }
+        document.getElementById('startMcqBtn').addEventListener('click', () => startQuickQuiz(true));
+        document.getElementById('startOpenBtn').addEventListener('click', () => startQuickQuiz(false));
 
         document.getElementById('showAnswerBtn').addEventListener('click', () => {
             document.getElementById('referenceAnswerBox').classList.remove('hidden');
