@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Банк вопросов и тренажёр тестов</title>
+    <style>
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: Inter, system-ui, sans-serif; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+} .container {
+  width: 100%;
+} @media (min-width: 640px) {
+
+  .container {
+    max-width: 640px;
+  }
+} @media (min-width: 768px) {
+
+  .container {
+    max-width: 768px;
+  }
+} @media (min-width: 1024px) {
+
+  .container {
+    max-width: 1024px;
+  }
+} @media (min-width: 1280px) {
+
+  .container {
+    max-width: 1280px;
+  }
+} @media (min-width: 1536px) {
+
+  .container {
+    max-width: 1536px;
+  }
+} .pointer-events-none {
+  pointer-events: none;
+} .pointer-events-auto {
+  pointer-events: auto;
+} .fixed {
+  position: fixed;
+} .absolute {
+  position: absolute;
+} .relative {
+  position: relative;
+} .sticky {
+  position: sticky;
+} .inset-0 {
+  inset: 0px;
+} .bottom-4 {
+  bottom: 1rem;
+} .left-3\.5 {
+  left: 0.875rem;
+} .right-4 {
+  right: 1rem;
+} .top-0 {
+  top: 0px;
+} .top-1\/2 {
+  top: 50%;
+} .z-30 {
+  z-index: 30;
+} .z-40 {
+  z-index: 40;
+} .z-50 {
+  z-index: 50;
+} .mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+} .mb-1 {
+  margin-bottom: 0.25rem;
+} .mb-1\.5 {
+  margin-bottom: 0.375rem;
+} .mb-2 {
+  margin-bottom: 0.5rem;
+} .mb-3 {
+  margin-bottom: 0.75rem;
+} .mb-4 {
+  margin-bottom: 1rem;
+} .mb-5 {
+  margin-bottom: 1.25rem;
+} .mb-6 {
+  margin-bottom: 1.5rem;
+} .mt-0\.5 {
+  margin-top: 0.125rem;
+} .mt-4 {
+  margin-top: 1rem;
+} .line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+} .block {
+  display: block;
+} .flex {
+  display: flex;
+} .inline-flex {
+  display: inline-flex;
+} .grid {
+  display: grid;
+} .contents {
+  display: contents;
+} .hidden {
+  display: none;
+} .h-12 {
+  height: 3rem;
+} .h-2 {
+  height: 0.5rem;
+} .h-24 {
+  height: 6rem;
+} .h-3\.5 {
+  height: 0.875rem;
+} .h-4 {
+  height: 1rem;
+} .h-5 {
+  height: 1.25rem;
+} .h-6 {
+  height: 1.5rem;
+} .h-9 {
+  height: 2.25rem;
+} .h-full {
+  height: 100%;
+} .max-h-\[90vh\] {
+  max-height: 90vh;
+} .w-12 {
+  width: 3rem;
+} .w-2 {
+  width: 0.5rem;
+} .w-20 {
+  width: 5rem;
+} .w-24 {
+  width: 6rem;
+} .w-3\.5 {
+  width: 0.875rem;
+} .w-4 {
+  width: 1rem;
+} .w-5 {
+  width: 1.25rem;
+} .w-6 {
+  width: 1.5rem;
+} .w-9 {
+  width: 2.25rem;
+} .w-full {
+  width: 100%;
+} .max-w-2xl {
+  max-width: 42rem;
+} .max-w-3xl {
+  max-width: 48rem;
+} .max-w-6xl {
+  max-width: 72rem;
+} .max-w-md {
+  max-width: 28rem;
+} .max-w-sm {
+  max-width: 24rem;
+} .max-w-xl {
+  max-width: 36rem;
+} .flex-1 {
+  flex: 1 1 0%;
+} .shrink-0 {
+  flex-shrink: 0;
+} .-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+} .transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+} @keyframes spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+} .animate-spin {
+  animation: spin 1s linear infinite;
+} .cursor-pointer {
+  cursor: pointer;
+} .grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+} .grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+} .flex-col {
+  flex-direction: column;
+} .flex-wrap {
+  flex-wrap: wrap;
+} .items-center {
+  align-items: center;
+} .justify-end {
+  justify-content: flex-end;
+} .justify-center {
+  justify-content: center;
+} .justify-between {
+  justify-content: space-between;
+} .gap-1\.5 {
+  gap: 0.375rem;
+} .gap-2 {
+  gap: 0.5rem;
+} .gap-2\.5 {
+  gap: 0.625rem;
+} .gap-3 {
+  gap: 0.75rem;
+} .gap-4 {
+  gap: 1rem;
+} .gap-6 {
+  gap: 1.5rem;
+} .space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+} .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.375rem * var(--tw-space-y-reverse));
+} .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+} .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.625rem * var(--tw-space-y-reverse));
+} .space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+} .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+} .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+} .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
+} .overflow-hidden {
+  overflow: hidden;
+} .overflow-x-auto {
+  overflow-x: auto;
+} .overflow-y-auto {
+  overflow-y: auto;
+} .whitespace-nowrap {
+  white-space: nowrap;
+} .whitespace-pre-wrap {
+  white-space: pre-wrap;
+} .rounded {
+  border-radius: 0.25rem;
+} .rounded-2xl {
+  border-radius: 1rem;
+} .rounded-full {
+  border-radius: 9999px;
+} .rounded-lg {
+  border-radius: 0.5rem;
+} .rounded-xl {
+  border-radius: 0.75rem;
+} .border {
+  border-width: 1px;
+} .border-4 {
+  border-width: 4px;
+} .border-b {
+  border-bottom-width: 1px;
+} .border-t {
+  border-top-width: 1px;
+} .border-dashed {
+  border-style: dashed;
+} .border-accent-500\/20 {
+  border-color: rgb(99 102 241 / 0.2);
+} .border-accent-500\/25 {
+  border-color: rgb(99 102 241 / 0.25);
+} .border-accent-500\/40 {
+  border-color: rgb(99 102 241 / 0.4);
+} .border-amber-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(245 158 11 / var(--tw-border-opacity, 1));
+} .border-amber-500\/25 {
+  border-color: rgb(245 158 11 / 0.25);
+} .border-amber-500\/30 {
+  border-color: rgb(245 158 11 / 0.3);
+} .border-amber-500\/40 {
+  border-color: rgb(245 158 11 / 0.4);
+} .border-emerald-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(16 185 129 / var(--tw-border-opacity, 1));
+} .border-emerald-500\/25 {
+  border-color: rgb(16 185 129 / 0.25);
+} .border-emerald-500\/30 {
+  border-color: rgb(16 185 129 / 0.3);
+} .border-emerald-500\/40 {
+  border-color: rgb(16 185 129 / 0.4);
+} .border-purple-500\/30 {
+  border-color: rgb(168 85 247 / 0.3);
+} .border-purple-500\/40 {
+  border-color: rgb(168 85 247 / 0.4);
+} .border-rose-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(244 63 94 / var(--tw-border-opacity, 1));
+} .border-rose-500\/20 {
+  border-color: rgb(244 63 94 / 0.2);
+} .border-rose-500\/25 {
+  border-color: rgb(244 63 94 / 0.25);
+} .border-rose-500\/30 {
+  border-color: rgb(244 63 94 / 0.3);
+} .border-rose-500\/40 {
+  border-color: rgb(244 63 94 / 0.4);
+} .border-surface-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(42 42 56 / var(--tw-border-opacity, 1));
+} .border-surface-700\/80 {
+  border-color: rgb(42 42 56 / 0.8);
+} .border-surface-800 {
+  --tw-border-opacity: 1;
+  border-color: rgb(30 30 40 / var(--tw-border-opacity, 1));
+} .border-surface-800\/80 {
+  border-color: rgb(30 30 40 / 0.8);
+} .bg-accent-500\/10 {
+  background-color: rgb(99 102 241 / 0.1);
+} .bg-accent-500\/15 {
+  background-color: rgb(99 102 241 / 0.15);
+} .bg-accent-500\/20 {
+  background-color: rgb(99 102 241 / 0.2);
+} .bg-accent-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(79 70 229 / var(--tw-bg-opacity, 1));
+} .bg-accent-600\/20 {
+  background-color: rgb(79 70 229 / 0.2);
+} .bg-amber-500\/10 {
+  background-color: rgb(245 158 11 / 0.1);
+} .bg-amber-500\/15 {
+  background-color: rgb(245 158 11 / 0.15);
+} .bg-amber-950\/90 {
+  background-color: rgb(69 26 3 / 0.9);
+} .bg-black\/70 {
+  background-color: rgb(0 0 0 / 0.7);
+} .bg-emerald-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(52 211 153 / var(--tw-bg-opacity, 1));
+} .bg-emerald-500\/10 {
+  background-color: rgb(16 185 129 / 0.1);
+} .bg-emerald-500\/15 {
+  background-color: rgb(16 185 129 / 0.15);
+} .bg-emerald-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(5 150 105 / var(--tw-bg-opacity, 1));
+} .bg-emerald-950\/90 {
+  background-color: rgb(2 44 34 / 0.9);
+} .bg-purple-500\/10 {
+  background-color: rgb(168 85 247 / 0.1);
+} .bg-purple-600\/20 {
+  background-color: rgb(147 51 234 / 0.2);
+} .bg-rose-500\/10 {
+  background-color: rgb(244 63 94 / 0.1);
+} .bg-rose-500\/15 {
+  background-color: rgb(244 63 94 / 0.15);
+} .bg-rose-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(225 29 72 / var(--tw-bg-opacity, 1));
+} .bg-rose-950\/90 {
+  background-color: rgb(76 5 25 / 0.9);
+} .bg-surface-800 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 30 40 / var(--tw-bg-opacity, 1));
+} .bg-surface-850 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(22 22 29 / var(--tw-bg-opacity, 1));
+} .bg-surface-850\/95 {
+  background-color: rgb(22 22 29 / 0.95);
+} .bg-surface-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 17 21 / var(--tw-bg-opacity, 1));
+} .bg-surface-900\/50 {
+  background-color: rgb(17 17 21 / 0.5);
+} .bg-surface-950 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(9 9 11 / var(--tw-bg-opacity, 1));
+} .bg-surface-950\/85 {
+  background-color: rgb(9 9 11 / 0.85);
+} .bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+} .bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+} .from-accent-500 {
+  --tw-gradient-from: #6366f1 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(99 102 241 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+} .from-accent-600 {
+  --tw-gradient-from: #4f46e5 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(79 70 229 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+} .to-emerald-400 {
+  --tw-gradient-to: #34d399 var(--tw-gradient-to-position);
+} .to-purple-600 {
+  --tw-gradient-to: #9333ea var(--tw-gradient-to-position);
+} .p-1 {
+  padding: 0.25rem;
+} .p-2 {
+  padding: 0.5rem;
+} .p-3 {
+  padding: 0.75rem;
+} .p-3\.5 {
+  padding: 0.875rem;
+} .p-4 {
+  padding: 1rem;
+} .p-5 {
+  padding: 1.25rem;
+} .p-6 {
+  padding: 1.5rem;
+} .px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+} .px-1\.5 {
+  padding-left: 0.375rem;
+  padding-right: 0.375rem;
+} .px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+} .px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+} .px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+} .px-3\.5 {
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+} .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+} .px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+} .px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+} .py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+} .py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+} .py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+} .py-10 {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+} .py-16 {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+} .py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+} .py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+} .py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+} .py-3\.5 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+} .py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+} .pb-16 {
+  padding-bottom: 4rem;
+} .pl-10 {
+  padding-left: 2.5rem;
+} .pr-4 {
+  padding-right: 1rem;
+} .pt-2 {
+  padding-top: 0.5rem;
+} .text-center {
+  text-align: center;
+} .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+} .text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+} .text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+} .text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+} .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+} .text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+} .text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+} .font-bold {
+  font-weight: 700;
+} .font-medium {
+  font-weight: 500;
+} .font-semibold {
+  font-weight: 600;
+} .uppercase {
+  text-transform: uppercase;
+} .leading-relaxed {
+  line-height: 1.625;
+} .leading-snug {
+  line-height: 1.375;
+} .leading-tight {
+  line-height: 1.25;
+} .tracking-wider {
+  letter-spacing: 0.05em;
+} .text-accent-400 {
+  --tw-text-opacity: 1;
+  color: rgb(129 140 248 / var(--tw-text-opacity, 1));
+} .text-amber-200 {
+  --tw-text-opacity: 1;
+  color: rgb(253 230 138 / var(--tw-text-opacity, 1));
+} .text-amber-300 {
+  --tw-text-opacity: 1;
+  color: rgb(252 211 77 / var(--tw-text-opacity, 1));
+} .text-emerald-200 {
+  --tw-text-opacity: 1;
+  color: rgb(167 243 208 / var(--tw-text-opacity, 1));
+} .text-emerald-300 {
+  --tw-text-opacity: 1;
+  color: rgb(110 231 183 / var(--tw-text-opacity, 1));
+} .text-emerald-400 {
+  --tw-text-opacity: 1;
+  color: rgb(52 211 153 / var(--tw-text-opacity, 1));
+} .text-purple-100 {
+  --tw-text-opacity: 1;
+  color: rgb(243 232 255 / var(--tw-text-opacity, 1));
+} .text-purple-200 {
+  --tw-text-opacity: 1;
+  color: rgb(233 213 255 / var(--tw-text-opacity, 1));
+} .text-purple-300 {
+  --tw-text-opacity: 1;
+  color: rgb(216 180 254 / var(--tw-text-opacity, 1));
+} .text-rose-200 {
+  --tw-text-opacity: 1;
+  color: rgb(254 205 211 / var(--tw-text-opacity, 1));
+} .text-rose-300 {
+  --tw-text-opacity: 1;
+  color: rgb(253 164 175 / var(--tw-text-opacity, 1));
+} .text-rose-400 {
+  --tw-text-opacity: 1;
+  color: rgb(251 113 133 / var(--tw-text-opacity, 1));
+} .text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+} .text-zinc-100 {
+  --tw-text-opacity: 1;
+  color: rgb(244 244 245 / var(--tw-text-opacity, 1));
+} .text-zinc-200 {
+  --tw-text-opacity: 1;
+  color: rgb(228 228 231 / var(--tw-text-opacity, 1));
+} .text-zinc-300 {
+  --tw-text-opacity: 1;
+  color: rgb(212 212 216 / var(--tw-text-opacity, 1));
+} .text-zinc-400 {
+  --tw-text-opacity: 1;
+  color: rgb(161 161 170 / var(--tw-text-opacity, 1));
+} .text-zinc-500 {
+  --tw-text-opacity: 1;
+  color: rgb(113 113 122 / var(--tw-text-opacity, 1));
+} .antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+} .placeholder-zinc-500::placeholder {
+  --tw-placeholder-opacity: 1;
+  color: rgb(113 113 122 / var(--tw-placeholder-opacity, 1));
+} .opacity-25 {
+  opacity: 0.25;
+} .opacity-75 {
+  opacity: 0.75;
+} .shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+} .shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+} .shadow-xl {
+  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+} .shadow-accent-600\/20 {
+  --tw-shadow-color: rgb(79 70 229 / 0.2);
+  --tw-shadow: var(--tw-shadow-colored);
+} .shadow-emerald-600\/20 {
+  --tw-shadow-color: rgb(5 150 105 / 0.2);
+  --tw-shadow: var(--tw-shadow-colored);
+} .outline-none {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+} .outline {
+  outline-style: solid;
+} .filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+} .backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+} .backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+} .transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+} .transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+} .duration-300 {
+  transition-duration: 300ms;
+} .ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+} .selection\:bg-accent-500\/30 *::selection {
+  background-color: rgb(99 102 241 / 0.3);
+} .selection\:text-white *::selection {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+} .selection\:bg-accent-500\/30::selection {
+  background-color: rgb(99 102 241 / 0.3);
+} .selection\:text-white::selection {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+} .hover\:border-accent-500:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(99 102 241 / var(--tw-border-opacity, 1));
+} .hover\:border-surface-700:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(42 42 56 / var(--tw-border-opacity, 1));
+} .hover\:bg-accent-500:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(99 102 241 / var(--tw-bg-opacity, 1));
+} .hover\:bg-amber-500\/25:hover {
+  background-color: rgb(245 158 11 / 0.25);
+} .hover\:bg-emerald-500:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(16 185 129 / var(--tw-bg-opacity, 1));
+} .hover\:bg-emerald-500\/20:hover {
+  background-color: rgb(16 185 129 / 0.2);
+} .hover\:bg-emerald-500\/25:hover {
+  background-color: rgb(16 185 129 / 0.25);
+} .hover\:bg-purple-600\/30:hover {
+  background-color: rgb(147 51 234 / 0.3);
+} .hover\:bg-rose-500:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(244 63 94 / var(--tw-bg-opacity, 1));
+} .hover\:bg-rose-500\/20:hover {
+  background-color: rgb(244 63 94 / 0.2);
+} .hover\:bg-rose-500\/25:hover {
+  background-color: rgb(244 63 94 / 0.25);
+} .hover\:bg-surface-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(42 42 56 / var(--tw-bg-opacity, 1));
+} .hover\:bg-surface-800:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 30 40 / var(--tw-bg-opacity, 1));
+} .hover\:bg-surface-800\/50:hover {
+  background-color: rgb(30 30 40 / 0.5);
+} .hover\:from-accent-500:hover {
+  --tw-gradient-from: #6366f1 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(99 102 241 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+} .hover\:to-purple-500:hover {
+  --tw-gradient-to: #a855f7 var(--tw-gradient-to-position);
+} .hover\:text-white:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+} .hover\:text-zinc-300:hover {
+  --tw-text-opacity: 1;
+  color: rgb(212 212 216 / var(--tw-text-opacity, 1));
+} .focus\:border-accent-500:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(99 102 241 / var(--tw-border-opacity, 1));
+} .focus\:ring-1:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+} .focus\:ring-accent-500:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity, 1));
+} .disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed;
+} .disabled\:opacity-50:disabled {
+  opacity: 0.5;
+} @media (min-width: 640px) {
+
+  .sm\:flex {
+    display: flex;
+  }
+
+  .sm\:hidden {
+    display: none;
+  }
+
+  .sm\:flex-none {
+    flex: none;
+  }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+
+  .sm\:items-center {
+    align-items: center;
+  }
+
+  .sm\:justify-between {
+    justify-content: space-between;
+  }
+
+  .sm\:p-5 {
+    padding: 1.25rem;
+  }
+
+  .sm\:p-8 {
+    padding: 2rem;
+  }
+
+  .sm\:px-0 {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .sm\:px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .sm\:text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .sm\:text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .sm\:text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .sm\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+} @media (min-width: 768px) {
+
+  .md\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .md\:col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .md\:col-span-6 {
+    grid-column: span 6 / span 6;
+  }
+
+  .md\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+} @media (min-width: 1024px) {
+
+  .lg\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .lg\:col-span-7 {
+    grid-column: span 7 / span 7;
+  }
+
+  .lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+
+  .lg\:items-center {
+    align-items: center;
+  }
+}
+
+        /* Плавные переходы и кастомный скроллбар для тёмной темы */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #09090b;
+            color: #e4e4e7;
+            font-family: 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #111115; }
+        ::-webkit-scrollbar-thumb { background: #2a2a38; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f52; }
+
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Кастомный ползунок */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #2a2a38;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #6366f1;
+            border: 2px solid #e4e4e7;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    
+        body { margin: 0; }
+        @media (max-width: 640px) {
+            button, select, input:not([type="checkbox"]):not([type="range"]) { min-height: 44px; }
+            input, select, textarea { font-size: 16px !important; }
+            button { touch-action: manipulation; }
+            .gemini-key-field { width: 100%; }
+        }
+        .gemini-key-field { display: block; width: 100%; margin-top: .5rem; padding: .65rem .8rem; border: 1px solid #3f3f52; border-radius: .75rem; background: #16161d; color: #fff; }
+        .gemini-key-help { margin-top: .4rem; font-size: .875rem; color: #a1a1aa; }
+        .gemini-key-help a { color: #a5b4fc; text-decoration: underline; overflow-wrap: anywhere; }
+    </style>
+</head>
+<body class="bg-surface-950 text-zinc-100 antialiased selection:bg-accent-500/30 selection:text-white">
+
+    <!-- Уведомления (Toast) вместо alert() -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- Модальное окно подтверждения (вместо confirm()) -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-surface-850 border border-surface-700 rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <h3 id="confirmTitle" class="text-lg font-semibold text-white mb-2">Подтверждение</h3>
+            <p id="confirmMessage" class="text-sm text-zinc-400 mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl bg-surface-800 hover:bg-surface-700 text-zinc-200 text-sm font-medium transition">Отмена</button>
+                <button id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium transition">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления / редактирования вопроса -->
+    <div id="questionModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-surface-850 border border-surface-700 rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <h3 id="modalTitle" class="text-lg font-semibold text-white">Новый вопрос</h3>
+                <button id="closeQuestionModal" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-surface-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="questionForm" class="space-y-4">
+                <input type="hidden" id="editQuestionId">
+                <div>
+                    <label class="block text-sm font-medium text-zinc-300 mb-1.5">Вопрос <span class="text-rose-400">*</span></label>
+                    <textarea id="inputQuestionText" rows="3" required placeholder="Например: Чем процесс отличается от потока?" class="w-full rounded-xl bg-surface-900 border border-surface-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-zinc-300 mb-1.5">Эталонный ответ <span class="text-rose-400">*</span></label>
+                    <textarea id="inputAnswerText" rows="4" required placeholder="Краткий и понятный ответ..." class="w-full rounded-xl bg-surface-900 border border-surface-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-1.5">Тема / Категория</label>
+                        <input id="inputCategory" type="text" list="categorySuggestions" placeholder="Например: ОС — Процессы" class="w-full rounded-xl bg-surface-900 border border-surface-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition">
+                        <datalist id="categorySuggestions"></datalist>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-1.5">Сложность</label>
+                        <select id="inputDifficulty" class="w-full rounded-xl bg-surface-900 border border-surface-700 px-3.5 py-2.5 text-sm text-white focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition">
+                            <option value="лёгкий">Лёгкий</option>
+                            <option value="средний" selected>Средний</option>
+                            <option value="сложный">Сложный</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" id="cancelQuestionBtn" class="px-4 py-2.5 rounded-xl bg-surface-800 hover:bg-surface-700 text-zinc-200 text-sm font-medium transition">Отмена</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white text-sm font-medium shadow-lg shadow-accent-600/20 transition">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно массовой загрузки -->
+    <div id="bulkModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-surface-850 border border-surface-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-lg font-semibold text-white">Массовая загрузка вопросов</h3>
+                    <p class="text-xs text-zinc-400 mt-0.5">Лимит банка: до 300 вопросов. Доступно мест: <span id="bulkRemainingCount" class="text-accent-400 font-semibold">300</span></p>
+                </div>
+                <button id="closeBulkModal" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-surface-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="bg-surface-900 border border-surface-700/80 rounded-xl p-3.5 mb-4 text-xs text-zinc-300 space-y-1.5">
+                <p class="font-medium text-zinc-100">Поддерживаемые форматы:</p>
+                <p>• <code class="bg-surface-800 px-1.5 py-0.5 rounded text-accent-400">Вопрос | Ответ | Категория</code> (один вопрос на строку; категория необязательна)</p>
+                <p>• <code class="bg-surface-800 px-1.5 py-0.5 rounded text-accent-400">В: ...</code> и на следующей строке <code class="bg-surface-800 px-1.5 py-0.5 rounded text-accent-400">О: ...</code> (или <code class="bg-surface-800 px-1.5 py-0.5 rounded">Q:</code> / <code class="bg-surface-800 px-1.5 py-0.5 rounded">A:</code>)</p>
+                <p>• Файлы <code class="bg-surface-800 px-1.5 py-0.5 rounded text-emerald-400">.txt</code>, <code class="bg-surface-800 px-1.5 py-0.5 rounded text-emerald-400">.csv</code> и <code class="bg-surface-800 px-1.5 py-0.5 rounded text-emerald-400">.json</code></p>
+            </div>
+
+            <div class="mb-4">
+                <label class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl border border-dashed border-surface-700 hover:border-accent-500 bg-surface-900/50 hover:bg-surface-800/50 text-sm text-zinc-300 cursor-pointer transition">
+                    <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    <span>Выбрать файл (.txt, .csv, .json)</span>
+                    <input type="file" id="bulkFileInput" accept=".txt,.csv,.json" class="hidden">
+                </label>
+            </div>
+
+            <textarea id="bulkTextarea" rows="8" placeholder="Вставьте список вопросов сюда...&#10;&#10;Что такое ядро ОС? | Главная часть ОС с полным доступом к железу | ОС&#10;Что такое рекурсия? | Вызов функции самой себя с условием остановки | Алгоритмы" class="w-full rounded-xl bg-surface-900 border border-surface-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition font-mono text-xs"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+                <button type="button" id="bulkPasteExampleBtn" class="text-xs text-accent-400 hover:text-accent-300 font-medium transition">Вставить пример</button>
+                <div class="flex gap-3">
+                    <button type="button" id="cancelBulkBtn" class="px-4 py-2.5 rounded-xl bg-surface-800 hover:bg-surface-700 text-zinc-200 text-sm font-medium transition">Отмена</button>
+                    <button type="button" id="submitBulkBtn" class="px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white text-sm font-medium shadow-lg shadow-accent-600/20 transition">Импортировать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Шапка приложения -->
+    <header class="sticky top-0 z-30 bg-surface-950/85 backdrop-blur-md border-b border-surface-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3.5 gap-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-500 to-purple-600 flex items-center justify-center shadow-lg shadow-accent-600/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <div>
+                            <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Банк вопросов</h1>
+                            <p class="text-xs text-zinc-400">Тренажёр тестов с ИИ-сортировкой</p>
+                        </div>
+                    </div>
+                    <!-- Счётчик на мобильном -->
+                    <div class="sm:hidden px-2.5 py-1 rounded-lg bg-surface-850 border border-surface-700 text-xs font-semibold text-zinc-300">
+                        <span id="headerCounterMobile" class="text-accent-400">0</span> / 300
+                    </div>
+                </div>
+
+                <!-- Навигация по вкладкам -->
+                <nav class="flex items-center gap-1.5 bg-surface-900 p-1 rounded-xl border border-surface-800 overflow-x-auto">
+                    <button data-tab="bank" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap">
+                        Банк вопросов
+                    </button>
+                    <button data-tab="ai-setup" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap">
+                        ИИ-сортировка и тест
+                    </button>
+                    <button data-tab="quiz" id="quizTabBtn" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap hidden">
+                        Прохождение
+                    </button>
+                </nav>
+
+                <!-- Счётчик на ПК -->
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-900 border border-surface-800 text-xs font-medium text-zinc-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>В базе: <strong id="headerCounterDesktop" class="text-white">0</strong> / 300</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-16">
+
+        <!-- ========================================================= -->
+        <!-- ВКЛАДКА 1: БАНК ВОПРОСОВ                                  -->
+        <!-- ========================================================= -->
+        <section id="tab-bank" class="tab-panel fade-in space-y-6">
+            <!-- Панель действий -->
+            <div class="bg-surface-900 border border-surface-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="openAddModalBtn" class="px-4 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white text-sm font-medium flex items-center gap-2 shadow-lg shadow-accent-600/20 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        Добавить вопрос
+                    </button>
+                    <button id="openBulkModalBtn" class="px-4 py-2.5 rounded-xl bg-surface-800 hover:bg-surface-700 border border-surface-700 text-zinc-100 text-sm font-medium flex items-center gap-2 transition">
+                        <svg class="w-4 h-4 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        Массовая загрузка
+                    </button>
+                    <button id="loadDemoBtn" class="px-4 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-sm font-medium flex items-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Загрузить демо-базу
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="exportJsonBtn" class="px-3.5 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-surface-700 text-zinc-300 text-xs font-medium transition">
+                        Экспорт JSON
+                    </button>
+                    <label class="px-3.5 py-2 rounded-xl bg-surface-850 hover:bg-surface-800 border border-surface-700 text-zinc-300 text-xs font-medium cursor-pointer transition">
+                        Импорт JSON
+                        <input type="file" id="importJsonInput" accept=".json" class="hidden">
+                    </label>
+                    <button id="clearAllBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-300 text-xs font-medium transition">
+                        Очистить базу
+                    </button>
+                </div>
+            </div>
+
+            <!-- Поиск и фильтры -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                <div class="md:col-span-6 relative">
+                    <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input id="searchInput" type="text" placeholder="Поиск по вопросу или ответу..." class="w-full rounded-xl bg-surface-900 border border-surface-800 pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition">
+                </div>
+                <div class="md:col-span-3">
+                    <select id="filterCategory" class="w-full rounded-xl bg-surface-900 border border-surface-800 px-3.5 py-2.5 text-sm text-white focus:border-accent-500 outline-none transition">
+                        <option value="all">Все темы</option>
+                    </select>
+                </div>
+                <div class="md:col-span-3">
+                    <select id="filterDifficulty" class="w-full rounded-xl bg-surface-900 border border-surface-800 px-3.5 py-2.5 text-sm text-white focus:border-accent-500 outline-none transition">
+                        <option value="all">Любая сложность</option>
+                        <option value="лёгкий">Лёгкий</option>
+                        <option value="средний">Средний</option>
+                        <option value="сложный">Сложный</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="flex items-center justify-between text-xs text-zinc-400 px-1">
+                <span>Показано: <strong id="shownCount" class="text-zinc-200">0</strong> из <strong id="totalCount" class="text-zinc-200">0</strong> (макс. 300)</span>
+                <span id="categoriesSummary">Тем: 0</span>
+            </div>
+
+            <!-- Список вопросов -->
+            <div id="questionsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <!-- Пустое состояние -->
+            <div id="emptyBankState" class="hidden text-center py-16 px-4 bg-surface-900/50 border border-dashed border-surface-700 rounded-2xl">
+                <div class="w-12 h-12 rounded-2xl bg-surface-800 flex items-center justify-center mx-auto mb-3 text-zinc-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+                </div>
+                <h3 class="text-base font-semibold text-white mb-1">В банке пока нет вопросов</h3>
+                <p class="text-sm text-zinc-400 max-w-md mx-auto mb-5">Добавьте вопросы вручную, загрузите список из файла или нажмите кнопку ниже, чтобы загрузить готовые примеры по ОС и алгоритмам.</p>
+                <button id="emptyLoadDemoBtn" class="px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white text-sm font-medium transition">
+                    Загрузить демо-базу (25 вопросов)
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ВКЛАДКА 2: ИИ-СОРТИРОВКА И НАСТРОЙКА ТЕСТА                -->
+        <!-- ========================================================= -->
+        <section id="tab-ai-setup" class="tab-panel hidden fade-in space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Блок ИИ-сортировки -->
+                <div class="lg:col-span-5 bg-surface-900 border border-surface-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-500/10 border border-accent-500/25 text-accent-400 text-xs font-medium mb-4">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            Gemini AI
+                        </div>
+                        <h2 class="text-xl font-bold text-white mb-2">Умная сортировка вопросов</h2>
+                        <div class="mt-4">
+                            <label for="geminiKey">Ключ Gemini API</label>
+                            <input id="geminiKey" class="gemini-key-field" type="password" autocomplete="off" placeholder="Введите ключ">
+                            <p class="gemini-key-help"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Создать ключ в Google AI Studio</a>. Создание бесплатное, активация может занять около 1 минуты.</p>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            ИИ проанализирует все вопросы в вашем банке, автоматически объединит их в понятные темы/категории и проставит уровень сложности (лёгкий, средний, сложный).
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div id="aiSortStatus" class="hidden rounded-xl bg-surface-850 border border-surface-700 p-3 text-xs text-zinc-300 flex items-center gap-2.5">
+                            <svg class="w-4 h-4 animate-spin text-accent-400 shrink-0" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                            <span id="aiSortStatusText">ИИ анализирует вопросы...</span>
+                        </div>
+                        <button id="aiSortBtn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-accent-600 to-purple-600 hover:from-accent-500 hover:to-purple-500 text-white font-medium text-sm shadow-lg shadow-accent-600/20 flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                            Отсортировать и разложить по темам с ИИ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Блок настройки случайного теста -->
+                <div class="lg:col-span-7 bg-surface-900 border border-surface-800 rounded-2xl p-6 space-y-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-white mb-1">Настройка случайного теста</h2>
+                        <p class="text-sm text-zinc-400">Выберите количество вопросов и тему — система перемешает базу без повторов.</p>
+                    </div>
+
+                    <!-- Количество вопросов -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="quizCountInput" class="text-sm font-medium text-zinc-200">Количество вопросов в тесте</label>
+                            <div class="flex items-center gap-2">
+                                <input id="quizCountInput" type="number" min="1" max="100" value="20" class="w-20 rounded-xl bg-surface-850 border border-surface-700 px-3 py-1.5 text-center text-sm font-bold text-white focus:border-accent-500 outline-none">
+                                <span class="text-xs text-zinc-400">шт.</span>
+                            </div>
+                        </div>
+                        <input id="quizCountSlider" type="range" min="10" max="100" step="1" value="20" class="w-full">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-preset="10" class="preset-btn px-3 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-700 border border-surface-700 text-xs font-medium text-zinc-300 transition">10</button>
+                            <button type="button" data-preset="20" class="preset-btn px-3 py-1.5 rounded-lg bg-accent-600/20 border border-accent-500/40 text-xs font-medium text-accent-300 transition">20</button>
+                            <button type="button" data-preset="30" class="preset-btn px-3 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-700 border border-surface-700 text-xs font-medium text-zinc-300 transition">30</button>
+                            <button type="button" data-preset="50" class="preset-btn px-3 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-700 border border-surface-700 text-xs font-medium text-zinc-300 transition">50</button>
+                            <button type="button" data-preset="100" class="preset-btn px-3 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-700 border border-surface-700 text-xs font-medium text-zinc-300 transition">100</button>
+                        </div>
+                    </div>
+
+                    <!-- Фильтр по теме -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-200 mb-1.5">Тема теста</label>
+                            <select id="quizCategorySelect" class="w-full rounded-xl bg-surface-850 border border-surface-700 px-3.5 py-2.5 text-sm text-white focus:border-accent-500 outline-none transition">
+                                <option value="all">Все темы</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-200 mb-1.5">Сложность</label>
+                            <select id="quizDifficultySelect" class="w-full rounded-xl bg-surface-850 border border-surface-700 px-3.5 py-2.5 text-sm text-white focus:border-accent-500 outline-none transition">
+                                <option value="all">Любая сложность</option>
+                                <option value="лёгкий">Лёгкий</option>
+                                <option value="средний">Средний</option>
+                                <option value="сложный">Сложный</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p class="text-xs text-zinc-400">Доступно по фильтру: <strong id="availableForQuizCount" class="text-white">0</strong> вопросов</p>
+                        <button id="startQuizBtn" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Сгенерировать случайный тест
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка-сводка по темам -->
+            <div class="bg-surface-900 border border-surface-800 rounded-2xl p-5">
+                <h3 class="text-sm font-semibold text-white mb-3">Распределение по темам</h3>
+                <div id="topicBreakdown" class="flex flex-wrap gap-2"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ВКЛАДКА 3: РЕЖИМ ПРОХОЖДЕНИЯ ТЕСТА                        -->
+        <!-- ========================================================= -->
+        <section id="tab-quiz" class="tab-panel hidden fade-in">
+            <!-- Активный вопрос -->
+            <div id="quizActiveView" class="max-w-3xl mx-auto space-y-5">
+                <!-- Прогресс -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs font-medium text-zinc-400">
+                        <span>Вопрос <strong id="quizCurrentNum" class="text-white">1</strong> из <strong id="quizTotalNum" class="text-white">20</strong></span>
+                        <span id="quizProgressPercent">5%</span>
+                    </div>
+                    <div class="w-full h-2 bg-surface-850 rounded-full overflow-hidden">
+                        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-accent-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- Карточка вопроса -->
+                <div class="bg-surface-900 border border-surface-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="quizCardCategory" class="px-2.5 py-1 rounded-lg bg-accent-500/15 text-accent-300 text-xs font-medium">Без темы</span>
+                        <span id="quizCardDifficulty" class="px-2.5 py-1 rounded-lg bg-surface-800 text-zinc-300 text-xs font-medium">средний</span>
+                    </div>
+
+                    <h2 id="quizQuestionText" class="text-xl sm:text-2xl font-bold text-white leading-snug"></h2>
+
+                    <!-- Поле для своего ответа -->
+                    <div class="space-y-2">
+                        <label for="userAnswerInput" class="block text-xs font-medium text-zinc-400">Ваш ответ (необязательно — можно сразу показать эталон)</label>
+                        <textarea id="userAnswerInput" rows="3" placeholder="Напишите, как вы понимаете ответ..." class="w-full rounded-xl bg-surface-950 border border-surface-700 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 outline-none transition"></textarea>
+                    </div>
+
+                    <!-- Кнопки проверки / показа ответа -->
+                    <div class="flex flex-wrap gap-3">
+                        <button id="showAnswerBtn" class="px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white text-sm font-medium transition">
+                            Показать ответ
+                        </button>
+                        <button id="aiCheckAnswerBtn" class="px-5 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-200 text-sm font-medium flex items-center gap-2 transition disabled:opacity-50">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                            Проверить ответ с ИИ
+                        </button>
+                    </div>
+
+                    <!-- Разбор от ИИ -->
+                    <div id="aiCheckResult" class="hidden rounded-xl bg-purple-500/10 border border-purple-500/30 p-4 text-sm text-purple-100 space-y-1 fade-in">
+                        <div class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Разбор от Gemini</div>
+                        <p id="aiCheckText" class="leading-relaxed whitespace-pre-wrap"></p>
+                    </div>
+
+                    <!-- Эталонный ответ -->
+                    <div id="referenceAnswerBox" class="hidden rounded-xl bg-surface-850 border border-surface-700 p-4 space-y-1.5 fade-in">
+                        <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Эталонный ответ</div>
+                        <p id="quizAnswerText" class="text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap"></p>
+                    </div>
+
+                    <!-- Кнопки самооценки -->
+                    <div id="selfRateBox" class="hidden pt-2 border-t border-surface-800 space-y-3 fade-in">
+                        <p class="text-xs font-medium text-zinc-400">Оцените свой ответ, чтобы перейти дальше:</p>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button data-rate="wrong" class="rate-btn py-3 px-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-sm font-semibold transition">
+                                Не знаю
+                            </button>
+                            <button data-rate="partial" class="rate-btn py-3 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-sm font-semibold transition">
+                                Частично
+                            </button>
+                            <button data-rate="correct" class="rate-btn py-3 px-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-sm font-semibold transition">
+                                Знаю
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center">
+                    <button id="exitQuizBtn" class="text-xs text-zinc-500 hover:text-zinc-300 transition">Завершить тест досрочно</button>
+                </div>
+            </div>
+
+            <!-- Экран итогов -->
+            <div id="quizResultView" class="hidden max-w-3xl mx-auto space-y-6 fade-in">
+                <div class="bg-surface-900 border border-surface-800 rounded-2xl p-6 sm:p-8 text-center space-y-4">
+                    <div id="resultScoreCircle" class="w-24 h-24 rounded-full border-4 border-emerald-500 bg-emerald-500/10 flex items-center justify-center mx-auto">
+                        <span id="resultPercentText" class="text-2xl font-bold text-white">0%</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Тест завершён!</h2>
+                    <div class="flex flex-wrap justify-center gap-4 text-sm">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300">Знаю: <strong id="resCorrect">0</strong></span>
+                        <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-300">Частично: <strong id="resPartial">0</strong></span>
+                        <span class="px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300">Не знаю: <strong id="resWrong">0</strong></span>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button id="retryAllBtn" class="px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 text-white text-sm font-medium transition">
+                            Пройти заново
+                        </button>
+                        <button id="retryMistakesBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium transition hidden">
+                            Повторить только ошибки
+                        </button>
+                        <button id="backToSetupBtn" class="px-5 py-2.5 rounded-xl bg-surface-800 hover:bg-surface-700 text-zinc-200 text-sm font-medium transition">
+                            К настройкам теста
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Список ошибок -->
+                <div id="mistakesListContainer" class="hidden space-y-3">
+                    <h3 class="text-base font-semibold text-white">Вопросы для повторения</h3>
+                    <div id="mistakesList" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // =========================================================================
+        // КОНСТАНТЫ И СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+        // =========================================================================
+        const MAX_QUESTIONS = 300;
+        const STORAGE_KEY = 'qb_trainer_data_v1';
+        const SETTINGS_KEY = 'qb_trainer_settings_v1';
+        
+
+        // Демо-база по ОС и алгоритмам
+        const DEMO_QUESTIONS = [
+            { q: "Что такое операционная система (ОС)?", a: "Главная программа компьютера, которая управляет железом и помогает пользователю и другим программам им пользоваться.", c: "ОС — Основы", d: "лёгкий" },
+            { q: "В чём отличие пользовательского режима от режима ядра?", a: "В режиме ядра доступны все инструкции и железо (ошибка роняет всю систему). В пользовательском режиме права ограничены (ошибка закрывает только программу).", c: "ОС — Ядро", d: "средний" },
+            { q: "Что такое системный вызов?", a: "Просьба программы к ядру ОС выполнить привилегированное действие: открыть файл, выделить память или отправить данные по сети.", c: "ОС — Ядро", d: "средний" },
+            { q: "Чем процесс отличается от потока?", a: "Процесс — это запущенная программа со своей изолированной памятью. Поток — линия выполнения внутри процесса; потоки делят общую память процесса.", c: "ОС — Процессы", d: "лёгкий" },
+            { q: "Куда переходит процесс из состояния «Ожидание», когда данные с диска готовы?", a: "Сначала в состояние «Готов» (в очередь к процессору), а не сразу в «Выполняется».", c: "ОС — Процессы", d: "средний" },
+            { q: "Что такое переключение контекста?", a: "Сохранение состояния текущей задачи и загрузка состояния следующей задачи при смене процесса на процессоре.", c: "ОС — Процессы", d: "средний" },
+            { q: "В чём разница между алгоритмами планирования FCFS и SJF?", a: "FCFS запускает задачи строго в порядке прихода. SJF сначала выполняет самые короткие задачи.", c: "ОС — Планирование", d: "лёгкий" },
+            { q: "Что такое Round Robin и как влияет размер кванта?", a: "Всем задачам дают по очереди равный отрезок времени (квант). Маленький квант тратит время на переключения; большой превращает его в обычную очередь.", c: "ОС — Планирование", d: "средний" },
+            { q: "Чем мьютекс отличается от семафора?", a: "Мьютекс — замок с одним ключом (к ресурсу пускает только одного). Семафор — счётчик разрешений (может пустить сразу N участников).", c: "ОС — Синхронизация", d: "лёгкий" },
+            { q: "Назовите 4 условия возникновения взаимной блокировки (Deadlock).", a: "Взаимное исключение, удержание и ожидание, отсутствие принудительного отъёма и циклическое ожидание.", c: "ОС — Синхронизация", d: "сложный" },
+            { q: "Что такое виртуальная память?", a: "Механизм, создающий у программы иллюзию большой непрерывной памяти за счёт переноса части страниц на диск.", c: "ОС — Память", d: "средний" },
+            { q: "В чём разница между внутренней и внешней фрагментацией?", a: "Внутренняя — выделено места больше, чем нужно (остаток внутри блока). Внешняя — свободного места хватает, но оно разбросано мелкими кусками.", c: "ОС — Память", d: "средний" },
+            { q: "Что такое thrashing (пробуксовка) виртуальной памяти?", a: "Ситуация, когда система почти всё время тратит на обмен страницами между ОЗУ и диском вместо полезной работы.", c: "ОС — Память", d: "сложный" },
+            { q: "Что означают права доступа rwxr-x--- в Linux?", a: "750: владелец может читать, писать и запускать (7); группа — читать и запускать (5); остальные — ничего (0).", c: "Linux — Команды", d: "лёгкий" },
+            { q: "Чем команда ps отличается от top, а df от du?", a: "ps делает снимок процессов, top обновляет список в реальном времени. df показывает место на дисках, du — размер папок и файлов.", c: "Linux — Команды", d: "лёгкий" },
+            { q: "Что такое правило резервного копирования 3-2-1?", a: "Хранить 3 копии данных на 2 разных носителях, причём 1 копию — в другом физическом месте.", c: "ОС — Безопасность", d: "лёгкий" },
+            { q: "Что такое алгоритм и какими свойствами он обладает?", a: "Понятная пошаговая инструкция, приводящая к результату. Должен быть понятным (ясным), конечным и массовым.", c: "Алгоритмы — Основы", d: "лёгкий" },
+            { q: "Чем цикл while отличается от do-while?", a: "while проверяет условие в начале (может не выполниться ни разу), а do-while — в конце (выполнится минимум 1 раз).", c: "Алгоритмы — Основы", d: "лёгкий" },
+            { q: "Что такое рекурсия и зачем нужно условие остановки?", a: "Вызов функцией самой себя для меньшей подзадачи. Без условия остановки (базового случая) переполнится стек и программа упадёт.", c: "Алгоритмы — Основы", d: "лёгкий" },
+            { q: "В чём разница между стеком и очередью?", a: "Стек работает по принципу LIFO (последний пришёл — первый вышел). Очередь — FIFO (первый пришёл — первый вышел).", c: "Структуры данных", d: "лёгкий" },
+            { q: "Что такое указатель в C/C++?", a: "Переменная, которая хранит адрес другой переменной в памяти, а не само значение.", c: "C/C++ — Память", d: "средний" },
+            { q: "Чем «висячий» указатель опасен в C/C++?", a: "Он указывает на область памяти, которая уже освобождена. Обращение к ней приводит к непредсказуемым ошибкам и сбоям.", c: "C/C++ — Память", d: "сложный" },
+            { q: "Как работает двоичный (бинарный) поиск?", a: "В отсортированном массиве сравнивает искомое со средним элементом и каждый раз отбрасывает половину списка. Работает за O(log n).", c: "Алгоритмы — Поиск", d: "средний" },
+            { q: "Назовите простые и быстрые алгоритмы сортировки.", a: "Простые: пузырьком, выбором, вставками. Быстрые: быстрая сортировка (QuickSort), слиянием (MergeSort), пирамидальная.", c: "Алгоритмы — Сортировка", d: "лёгкий" },
+            { q: "Зачем в C++ используют «умные» указатели?", a: "Они автоматически освобождают динамическую память, когда объект перестаёт быть нужным, защищая от утечек памяти.", c: "C/C++ — Память", d: "средний" }
+        ];
+
+        // Состояние приложения
+        let questions = [];
+        let settings = { quizCount: 20, quizCategory: 'all', quizDifficulty: 'all' };
+        let quizState = {
+            items: [],
+            currentIndex: 0,
+            results: [], // { question, userAnswer, rating: 'correct'|'partial'|'wrong' }
+            lastRunItems: []
+        };
+
+        // =========================================================================
+        // УТИЛИТЫ: TOAST, CONFIRM, LOCALSTORAGE, API С EXPONENTIAL BACKOFF
+        // =========================================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200',
+                error: 'bg-rose-950/90 border-rose-500/40 text-rose-200',
+                warning: 'bg-amber-950/90 border-amber-500/40 text-amber-200',
+                info: 'bg-surface-850/95 border-surface-700 text-zinc-100'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-medium backdrop-blur-md fade-in ${colors[type] || colors.info}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                el.style.transition = 'all 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 3200);
+        }
+
+        function askConfirm(title, message, okLabel = 'Подтвердить') {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('confirmModal');
+                document.getElementById('confirmTitle').textContent = title;
+                document.getElementById('confirmMessage').textContent = message;
+                const okBtn = document.getElementById('confirmOkBtn');
+                const cancelBtn = document.getElementById('confirmCancelBtn');
+                okBtn.textContent = okLabel;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                const cleanup = (val) => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    resolve(val);
+                };
+                okBtn.onclick = () => cleanup(true);
+                cancelBtn.onclick = () => cleanup(false);
+            });
+        }
+
+        function generateId() {
+            return 'q_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+            } catch (e) {
+                showToast('Не удалось сохранить в localStorage (возможно, закончилось место).', 'error');
+            }
+        }
+
+        function loadData() {
+            try {
+                const rawQ = localStorage.getItem(STORAGE_KEY);
+                if (rawQ) questions = JSON.parse(rawQ) || [];
+                const rawS = localStorage.getItem(SETTINGS_KEY);
+                if (rawS) settings = { ...settings, ...JSON.parse(rawS) };
+            } catch (e) {
+                questions = [];
+            }
+        }
+
+        // Вызов Gemini API с экспоненциальной задержкой
+        async function callGeminiAPI(payload, retries = 3) {
+            const apiKey = document.getElementById('geminiKey').value.trim();
+            if (!apiKey) throw new Error('Введите ключ Gemini API');
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            for (let attempt = 0; attempt <= retries; attempt++) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error('Пустой ответ от ИИ');
+                    return text;
+                } catch (err) {
+                    if (attempt === retries) throw err;
+                    const delay = Math.pow(2, attempt) * 1000;
+                    await new Promise(r => setTimeout(r, delay));
+                }
+            }
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str ?? '';
+            return div.innerHTML;
+        }
+
+        // =========================================================================
+        // НАВИГАЦИЯ ПО ВКЛАДКАМ
+        // =========================================================================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                btn.classList.toggle('bg-accent-600', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('text-zinc-400', !isActive);
+                btn.classList.toggle('hover:text-white', !isActive);
+                btn.classList.toggle('hover:bg-surface-800', !isActive);
+            });
+
+            if (tabName === 'ai-setup') {
+                updateQuizSetupUI();
+            }
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // =========================================================================
+        // ОТРИСОВКА БАНКА ВОПРОСОВ И КАТЕГОРИЙ
+        // =========================================================================
+        function getUniqueCategories() {
+            const set = new Set(questions.map(q => (q.category || 'Без темы').trim()).filter(Boolean));
+            return Array.from(set).sort((a, b) => a.localeCompare(b, 'ru'));
+        }
+
+        function updateCountersAndSelects() {
+            const total = questions.length;
+            document.getElementById('headerCounterDesktop').textContent = total;
+            document.getElementById('headerCounterMobile').textContent = total;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('bulkRemainingCount').textContent = Math.max(0, MAX_QUESTIONS - total);
+
+            const categories = getUniqueCategories();
+            document.getElementById('categoriesSummary').textContent = `Тем: ${categories.length}`;
+
+            // Обновляем datalist для модалки
+            const datalist = document.getElementById('categorySuggestions');
+            datalist.innerHTML = categories.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+
+            // Обновляем select фильтров
+            const updateSelect = (el, keepValue) => {
+                const prev = keepValue ?? el.value;
+                el.innerHTML = `<option value="all">Все темы</option>` +
+                    categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+                el.value = categories.includes(prev) ? prev : 'all';
+            };
+            updateSelect(document.getElementById('filterCategory'));
+            updateSelect(document.getElementById('quizCategorySelect'), settings.quizCategory);
+        }
+
+        function getDifficultyBadge(diff) {
+            const map = {
+                'лёгкий': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25',
+                'средний': 'bg-amber-500/15 text-amber-300 border-amber-500/25',
+                'сложный': 'bg-rose-500/15 text-rose-300 border-rose-500/25'
+            };
+            return map[diff] || 'bg-surface-800 text-zinc-300 border-surface-700';
+        }
+
+        function renderQuestions() {
+            updateCountersAndSelects();
+            const search = document.getElementById('searchInput').value.trim().toLowerCase();
+            const cat = document.getElementById('filterCategory').value;
+            const diff = document.getElementById('filterDifficulty').value;
+
+            const filtered = questions
+                .filter(q => {
+                    const qCat = (q.category || 'Без темы').trim();
+                    const matchesCat = cat === 'all' || qCat === cat;
+                    const matchesDiff = diff === 'all' || q.difficulty === diff;
+                    const matchesSearch = !search ||
+                        q.question.toLowerCase().includes(search) ||
+                        q.answer.toLowerCase().includes(search) ||
+                        qCat.toLowerCase().includes(search);
+                    return matchesCat && matchesDiff && matchesSearch;
+                })
+                .sort((a, b) => (a.category || '').localeCompare(b.category || '', 'ru'));
+
+            document.getElementById('shownCount').textContent = filtered.length;
+            const list = document.getElementById('questionsList');
+            const emptyState = document.getElementById('emptyBankState');
+
+            if (questions.length === 0) {
+                list.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="md:col-span-2 text-center py-10 text-sm text-zinc-400 bg-surface-900/50 border border-surface-800 rounded-2xl">По вашему фильтру ничего не найдено.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(item => `
+                <article class="bg-surface-900 border border-surface-800 hover:border-surface-700 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition group">
+                    <div class="space-y-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-accent-500/15 text-accent-300 border border-accent-500/20 text-xs font-medium">${escapeHtml(item.category || 'Без темы')}</span>
+                            <span class="px-2 py-0.5 rounded-lg border text-xs font-medium ${getDifficultyBadge(item.difficulty)}">${escapeHtml(item.difficulty || 'средний')}</span>
+                        </div>
+                        <h4 class="text-sm sm:text-base font-semibold text-white leading-snug">${escapeHtml(item.question)}</h4>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3">${escapeHtml(item.answer)}</p>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 pt-2 border-t border-surface-800/80">
+                        <button onclick="openEditModal('${item.id}')" class="px-3 py-1.5 rounded-lg bg-surface-800 hover:bg-surface-700 text-zinc-200 text-xs font-medium transition">Изменить</button>
+                        <button onclick="deleteQuestion('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-xs font-medium transition">Удалить</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // =========================================================================
+        // ДОБАВЛЕНИЕ, РЕДАКТИРОВАНИЕ, УДАЛЕНИЕ
+        // =========================================================================
+        function openQuestionModal(editItem = null) {
+            const modal = document.getElementById('questionModal');
+            document.getElementById('modalTitle').textContent = editItem ? 'Редактировать вопрос' : 'Новый вопрос';
+            document.getElementById('editQuestionId').value = editItem ? editItem.id : '';
+            document.getElementById('inputQuestionText').value = editItem ? editItem.question : '';
+            document.getElementById('inputAnswerText').value = editItem ? editItem.answer : '';
+            document.getElementById('inputCategory').value = editItem ? (editItem.category || '') : '';
+            document.getElementById('inputDifficulty').value = editItem ? (editItem.difficulty || 'средний') : 'средний';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuestionModal() {
+            const modal = document.getElementById('questionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.openEditModal = (id) => {
+            const item = questions.find(q => q.id === id);
+            if (item) openQuestionModal(item);
+        };
+
+        window.deleteQuestion = async (id) => {
+            const ok = await askConfirm('Удалить вопрос?', 'Этот вопрос будет удалён из банка без возможности восстановления.', 'Удалить');
+            if (!ok) return;
+            questions = questions.filter(q => q.id !== id);
+            saveData();
+            renderQuestions();
+            updateQuizSetupUI();
+            showToast('Вопрос удалён', 'info');
+        };
+
+        document.getElementById('openAddModalBtn').addEventListener('click', () => {
+            if (questions.length >= MAX_QUESTIONS) {
+                showToast(`Достигнут лимит базы: ${MAX_QUESTIONS} вопросов.`, 'warning');
+                return;
+            }
+            openQuestionModal();
+        });
+        document.getElementById('closeQuestionModal').addEventListener('click', closeQuestionModal);
+        document.getElementById('cancelQuestionBtn').addEventListener('click', closeQuestionModal);
+
+        document.getElementById('questionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editQuestionId').value;
+            const question = document.getElementById('inputQuestionText').value.trim();
+            const answer = document.getElementById('inputAnswerText').value.trim();
+            const category = document.getElementById('inputCategory').value.trim() || 'Без темы';
+            const difficulty = document.getElementById('inputDifficulty').value;
+
+            if (!question || !answer) return;
+
+            if (id) {
+                const idx = questions.findIndex(q => q.id === id);
+                if (idx !== -1) {
+                    questions[idx] = { ...questions[idx], question, answer, category, difficulty };
+                    showToast('Вопрос обновлён', 'success');
+                }
+            } else {
+                if (questions.length >= MAX_QUESTIONS) {
+                    showToast(`Нельзя добавить больше ${MAX_QUESTIONS} вопросов.`, 'warning');
+                    return;
+                }
+                questions.unshift({ id: generateId(), question, answer, category, difficulty });
+                showToast('Вопрос добавлен', 'success');
+            }
+            saveData();
+            renderQuestions();
+            closeQuestionModal();
+        });
+
+        // =========================================================================
+        // МАССОВАЯ ЗАГРУЗКА (TXT / CSV / JSON / ТЕКСТ)
+        // =========================================================================
+        function parseBulkText(rawText) {
+            const trimmed = rawText.trim();
+            if (!trimmed) return [];
+
+            // Пробуем как JSON
+            if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+                try {
+                    const parsed = JSON.parse(trimmed);
+                    const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+                    return arr.map(item => ({
+                        id: generateId(),
+                        question: String(item.question || item.q || '').trim(),
+                        answer: String(item.answer || item.a || '').trim(),
+                        category: String(item.category || item.c || 'Без темы').trim(),
+                        difficulty: ['лёгкий', 'средний', 'сложный'].includes(item.difficulty || item.d) ? (item.difficulty || item.d) : 'средний'
+                    })).filter(i => i.question && i.answer);
+                } catch (e) { /* переходим к текстовому парсингу */ }
+            }
+
+            const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const result = [];
+
+            // Формат В: / О: или Q: / A:
+            let pendingQ = null;
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (/^(В|Q|Вопрос)\s*[:\-]\s*/i.test(line)) {
+                    pendingQ = line.replace(/^(В|Q|Вопрос)\s*[:\-]\s*/i, '').trim();
+                } else if (/^(О|A|Ответ)\s*[:\-]\s*/i.test(line) && pendingQ) {
+                    const ans = line.replace(/^(О|A|Ответ)\s*[:\-]\s*/i, '').trim();
+                    if (ans) result.push({ id: generateId(), question: pendingQ, answer: ans, category: 'Без темы', difficulty: 'средний' });
+                    pendingQ = null;
+                } else if (line.includes('|') || line.includes(';')) {
+                    const sep = line.includes('|') ? '|' : ';';
+                    const parts = line.split(sep).map(p => p.trim());
+                    if (parts.length >= 2 && parts[0] && parts[1]) {
+                        result.push({
+                            id: generateId(),
+                            question: parts[0],
+                            answer: parts[1],
+                            category: parts[2] || 'Без темы',
+                            difficulty: ['лёгкий', 'средний', 'сложный'].includes(parts[3]) ? parts[3] : 'средний'
+                        });
+                    }
+                }
+            }
+            return result;
+        }
+
+        function addImportedQuestions(items) {
+            if (!items.length) {
+                showToast('Не удалось распознать вопросы. Проверьте формат.', 'warning');
+                return;
+            }
+            const remaining = MAX_QUESTIONS - questions.length;
+            if (remaining <= 0) {
+                showToast(`База заполнена (${MAX_QUESTIONS} / ${MAX_QUESTIONS}).`, 'warning');
+                return;
+            }
+            const toAdd = items.slice(0, remaining);
+            questions = [...toAdd, ...questions];
+            saveData();
+            renderQuestions();
+            updateQuizSetupUI();
+            const msg = items.length > remaining
+                ? `Добавлено ${toAdd.length} из ${items.length} (достигнут лимит ${MAX_QUESTIONS}).`
+                : `Успешно добавлено вопросов: ${toAdd.length}`;
+            showToast(msg, 'success');
+        }
+
+        const bulkModal = document.getElementById('bulkModal');
+        document.getElementById('openBulkModalBtn').addEventListener('click', () => {
+            document.getElementById('bulkRemainingCount').textContent = Math.max(0, MAX_QUESTIONS - questions.length);
+            bulkModal.classList.remove('hidden');
+            bulkModal.classList.add('flex');
+        });
+        const closeBulk = () => {
+            bulkModal.classList.add('hidden');
+            bulkModal.classList.remove('flex');
+        };
+        document.getElementById('closeBulkModal').addEventListener('click', closeBulk);
+        document.getElementById('cancelBulkBtn').addEventListener('click', closeBulk);
+
+        document.getElementById('bulkPasteExampleBtn').addEventListener('click', () => {
+            document.getElementById('bulkTextarea').value =
+                `Что такое мьютекс? | Замок с одним ключом для эксклюзивного доступа к ресурсу | ОС — Синхронизация\n` +
+                `Что такое бинарный поиск? | Поиск в отсортированном массиве делением пополам | Алгоритмы\n` +
+                `В: Что такое переменная?\nО: Именованная область памяти для хранения значения.`;
+        });
+
+        document.getElementById('bulkFileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                document.getElementById('bulkTextarea').value = reader.result;
+                showToast(`Файл «${file.name}» загружен в поле`, 'info');
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        document.getElementById('submitBulkBtn').addEventListener('click', () => {
+            const raw = document.getElementById('bulkTextarea').value;
+            const parsed = parseBulkText(raw);
+            if (parsed.length > 0) {
+                addImportedQuestions(parsed);
+                document.getElementById('bulkTextarea').value = '';
+                closeBulk();
+            } else {
+                showToast('Не найдено корректных вопросов для импорта.', 'warning');
+            }
+        });
+
+        // Демо-база
+        function loadDemo() {
+            const remaining = MAX_QUESTIONS - questions.length;
+            if (remaining <= 0) {
+                showToast(`База уже заполнена (${MAX_QUESTIONS} вопросов).`, 'warning');
+                return;
+            }
+            const existingSet = new Set(questions.map(q => q.question.toLowerCase()));
+            const fresh = DEMO_QUESTIONS
+                .filter(d => !existingSet.has(d.q.toLowerCase()))
+                .slice(0, remaining)
+                .map(d => ({ id: generateId(), question: d.q, answer: d.a, category: d.c, difficulty: d.d }));
+
+            if (!fresh.length) {
+                showToast('Демо-вопросы уже добавлены в базу.', 'info');
+                return;
+            }
+            questions = [...questions, ...fresh];
+            saveData();
+            renderQuestions();
+            updateQuizSetupUI();
+            showToast(`Загружено ${fresh.length} демо-вопросов по ОС и алгоритмам!`, 'success');
+        }
+        document.getElementById('loadDemoBtn').addEventListener('click', loadDemo);
+        document.getElementById('emptyLoadDemoBtn').addEventListener('click', loadDemo);
+
+        // Экспорт / Импорт JSON / Очистка
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+            if (!questions.length) {
+                showToast('База пуста, нечего экспортировать.', 'warning');
+                return;
+            }
+            const blob = new Blob([JSON.stringify(questions, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `question_bank_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Банк вопросов экспортирован в JSON', 'success');
+        });
+
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const parsed = parseBulkText(reader.result);
+                addImportedQuestions(parsed);
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        document.getElementById('clearAllBtn').addEventListener('click', async () => {
+            if (!questions.length) return;
+            const ok = await askConfirm('Очистить весь банк?', `Все ${questions.length} вопросов будут удалены из браузера.`, 'Очистить всё');
+            if (!ok) return;
+            questions = [];
+            saveData();
+            renderQuestions();
+            updateQuizSetupUI();
+            showToast('База полностью очищена', 'info');
+        });
+
+        // Поиск и фильтры
+        document.getElementById('searchInput').addEventListener('input', renderQuestions);
+        document.getElementById('filterCategory').addEventListener('change', renderQuestions);
+        document.getElementById('filterDifficulty').addEventListener('change', renderQuestions);
+
+        // =========================================================================
+        // ВКЛАДКА 2: ИИ-СОРТИРОВКА И НАСТРОЙКА ТЕСТА
+        // =========================================================================
+        function getFilteredForQuiz() {
+            const cat = document.getElementById('quizCategorySelect').value;
+            const diff = document.getElementById('quizDifficultySelect').value;
+            return questions.filter(q => {
+                const qCat = (q.category || 'Без темы').trim();
+                return (cat === 'all' || qCat === cat) && (diff === 'all' || q.difficulty === diff);
+            });
+        }
+
+        function updateQuizSetupUI() {
+            updateCountersAndSelects();
+            const avail = getFilteredForQuiz().length;
+            document.getElementById('availableForQuizCount').textContent = avail;
+
+            const slider = document.getElementById('quizCountSlider');
+            const input = document.getElementById('quizCountInput');
+            const val = Math.min(Math.max(1, parseInt(settings.quizCount || 20, 10)), 100);
+            slider.value = Math.max(10, Math.min(100, val));
+            input.value = val;
+
+            // Распределение по темам
+            const counts = {};
+            questions.forEach(q => {
+                const c = (q.category || 'Без темы').trim();
+                counts[c] = (counts[c] || 0) + 1;
+            });
+            const container = document.getElementById('topicBreakdown');
+            const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            if (!entries.length) {
+                container.innerHTML = `<span class="text-xs text-zinc-500">Загрузите вопросы во вкладке «Банк вопросов».</span>`;
+            } else {
+                container.innerHTML = entries.map(([name, cnt]) =>
+                    `<span class="px-3 py-1.5 rounded-xl bg-surface-850 border border-surface-700 text-xs text-zinc-200 flex items-center gap-2">
+                        <span>${escapeHtml(name)}</span>
+                        <strong class="px-1.5 py-0.5 rounded bg-accent-500/20 text-accent-300">${cnt}</strong>
+                    </span>`
+                ).join('');
+            }
+        }
+
+        // Синхронизация ползунка, поля и пресетов
+        const syncQuizCount = (newVal) => {
+            const clamped = Math.max(1, Math.min(100, parseInt(newVal, 10) || 20));
+            settings.quizCount = clamped;
+            document.getElementById('quizCountInput').value = clamped;
+            document.getElementById('quizCountSlider').value = Math.max(10, Math.min(100, clamped));
+            saveData();
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                const isMatch = parseInt(btn.dataset.preset, 10) === clamped;
+                btn.className = isMatch
+                    ? 'preset-btn px-3 py-1.5 rounded-lg bg-accent-600/20 border border-accent-500/40 text-xs font-medium text-accent-300 transition'
+                    : 'preset-btn px-3 py-1.5 rounded-lg bg-surface-850 hover:bg-surface-700 border border-surface-700 text-xs font-medium text-zinc-300 transition';
+            });
+        };
+
+        document.getElementById('quizCountSlider').addEventListener('input', (e) => syncQuizCount(e.target.value));
+        document.getElementById('quizCountInput').addEventListener('change', (e) => syncQuizCount(e.target.value));
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => syncQuizCount(btn.dataset.preset));
+        });
+        document.getElementById('quizCategorySelect').addEventListener('change', (e) => {
+            settings.quizCategory = e.target.value;
+            saveData();
+            updateQuizSetupUI();
+        });
+        document.getElementById('quizDifficultySelect').addEventListener('change', (e) => {
+            settings.quizDifficulty = e.target.value;
+            saveData();
+            updateQuizSetupUI();
+        });
+
+        // ИИ-сортировка вопросов по темам и сложности (Gemini API)
+        document.getElementById('aiSortBtn').addEventListener('click', async () => {
+            if (!questions.length) {
+                showToast('Сначала добавьте вопросы в банк.', 'warning');
+                return;
+            }
+            const btn = document.getElementById('aiSortBtn');
+            const statusBox = document.getElementById('aiSortStatus');
+            const statusText = document.getElementById('aiSortStatusText');
+            btn.disabled = true;
+            statusBox.classList.remove('hidden');
+
+            try {
+                // Разбиваем на батчи по 40 вопросов для надёжности
+                const batchSize = 40;
+                for (let i = 0; i < questions.length; i += batchSize) {
+                    const batch = questions.slice(i, i + batchSize);
+                    statusText.textContent = `Анализ вопросов ${i + 1}–${Math.min(i + batchSize, questions.length)} из ${questions.length}...`;
+
+                    const payloadList = batch.map(q => ({ id: q.id, question: q.question, answer: q.answer.slice(0, 200) }));
+                    const prompt = `Проанализируй список вопросов и для каждого присвой короткую, понятную тему (category на русском, например "ОС — Память", "Алгоритмы — Поиск", "C/C++") и уровень сложности (difficulty строго одно из: "лёгкий", "средний", "сложный"). Объединяй похожие вопросы в одинаковые темы.\n\nВопросы:\n${JSON.stringify(payloadList)}`;
+
+                    const payload = {
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        id: { type: "STRING" },
+                                        category: { type: "STRING" },
+                                        difficulty: { type: "STRING" }
+                                    },
+                                    required: ["id", "category", "difficulty"]
+                                }
+                            }
+                        }
+                    };
+
+                    const jsonText = await callGeminiAPI(payload);
+                    const updates = JSON.parse(jsonText);
+                    updates.forEach(u => {
+                        const target = questions.find(q => q.id === u.id);
+                        if (target) {
+                            if (u.category) target.category = u.category.trim();
+                            if (['лёгкий', 'средний', 'сложный'].includes(u.difficulty)) {
+                                target.difficulty = u.difficulty;
+                            }
+                        }
+                    });
+                }
+
+                saveData();
+                renderQuestions();
+                updateQuizSetupUI();
+                showToast('Готово! ИИ разложил все вопросы по темам и сложности.', 'success');
+            } catch (err) {
+                showToast('Ошибка при обращении к Gemini API. Попробуйте позже.', 'error');
+            } finally {
+                btn.disabled = false;
+                statusBox.classList.add('hidden');
+            }
+        });
+
+        // =========================================================================
+        // ВКЛАДКА 3: ПРОХОЖДЕНИЕ ТЕСТА И ПРОВЕРКА ОТВЕТОВ С ИИ
+        // =========================================================================
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz(customItems = null) {
+            const pool = customItems ? [...customItems] : getFilteredForQuiz();
+            if (!pool.length) {
+                showToast('Нет вопросов, подходящих под выбранные фильтры.', 'warning');
+                return;
+            }
+            const count = customItems ? customItems.length : Math.min(pool.length, Math.max(1, parseInt(settings.quizCount, 10) || 20));
+            const selected = shuffle(pool).slice(0, count);
+
+            quizState = {
+                items: selected,
+                lastRunItems: selected,
+                currentIndex: 0,
+                results: []
+            };
+
+            document.getElementById('quizTabBtn').classList.remove('hidden');
+            document.getElementById('quizActiveView').classList.remove('hidden');
+            document.getElementById('quizResultView').classList.add('hidden');
+            switchTab('quiz');
+            renderCurrentQuizCard();
+        }
+
+        function renderCurrentQuizCard() {
+            const { items, currentIndex } = quizState;
+            const item = items[currentIndex];
+            const total = items.length;
+            const pct = Math.round(((currentIndex) / total) * 100);
+
+            document.getElementById('quizCurrentNum').textContent = currentIndex + 1;
+            document.getElementById('quizTotalNum').textContent = total;
+            document.getElementById('quizProgressPercent').textContent = `${pct}%`;
+            document.getElementById('quizProgressBar').style.width = `${Math.max(4, pct)}%`;
+
+            document.getElementById('quizCardCategory').textContent = item.category || 'Без темы';
+            const diffEl = document.getElementById('quizCardDifficulty');
+            diffEl.textContent = item.difficulty || 'средний';
+            diffEl.className = `px-2.5 py-1 rounded-lg border text-xs font-medium ${getDifficultyBadge(item.difficulty)}`;
+
+            document.getElementById('quizQuestionText').textContent = item.question;
+            document.getElementById('quizAnswerText').textContent = item.answer;
+            document.getElementById('userAnswerInput').value = '';
+
+            document.getElementById('referenceAnswerBox').classList.add('hidden');
+            document.getElementById('selfRateBox').classList.add('hidden');
+            document.getElementById('aiCheckResult').classList.add('hidden');
+        }
+
+        document.getElementById('startQuizBtn').addEventListener('click', () => startQuiz());
+
+        document.getElementById('showAnswerBtn').addEventListener('click', () => {
+            document.getElementById('referenceAnswerBox').classList.remove('hidden');
+            document.getElementById('selfRateBox').classList.remove('hidden');
+        });
+
+        // Проверка ответа с Gemini API
+        document.getElementById('aiCheckAnswerBtn').addEventListener('click', async () => {
+            const userAns = document.getElementById('userAnswerInput').value.trim();
+            if (!userAns) {
+                showToast('Сначала напишите свой ответ в текстовом поле.', 'warning');
+                return;
+            }
+            const item = quizState.items[quizState.currentIndex];
+            const btn = document.getElementById('aiCheckAnswerBtn');
+            const box = document.getElementById('aiCheckResult');
+            const textEl = document.getElementById('aiCheckText');
+
+            btn.disabled = true;
+            box.classList.remove('hidden');
+            textEl.textContent = 'ИИ проверяет ваш ответ...';
+
+            try {
+                const prompt = `Ты дружелюбный преподаватель. Сверь ответ студента с эталонным ответом на вопрос. Дай очень короткий разбор (2-3 предложения): верно ли, частично или неверно, и что можно уточнить.\n\nВопрос: ${item.question}\nЭталонный ответ: ${item.answer}\nОтвет студента: ${userAns}`;
+                const reply = await callGeminiAPI({ contents: [{ parts: [{ text: prompt }] }] });
+                textEl.textContent = reply.trim();
+                document.getElementById('referenceAnswerBox').classList.remove('hidden');
+                document.getElementById('selfRateBox').classList.remove('hidden');
+            } catch (e) {
+                textEl.textContent = 'Не удалось связаться с Gemini API. Вы можете открыть эталонный ответ и оценить себя вручную.';
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Самооценка
+        document.querySelectorAll('.rate-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const rating = btn.dataset.rate;
+                const item = quizState.items[quizState.currentIndex];
+                const userAnswer = document.getElementById('userAnswerInput').value.trim();
+                quizState.results.push({ question: item, userAnswer, rating });
+
+                if (quizState.currentIndex + 1 < quizState.items.length) {
+                    quizState.currentIndex++;
+                    renderCurrentQuizCard();
+                } else {
+                    showQuizResults();
+                }
+            });
+        });
+
+        function showQuizResults() {
+            document.getElementById('quizActiveView').classList.add('hidden');
+            document.getElementById('quizResultView').classList.remove('hidden');
+
+            const results = quizState.results;
+            const correct = results.filter(r => r.rating === 'correct').length;
+            const partial = results.filter(r => r.rating === 'partial').length;
+            const wrong = results.filter(r => r.rating === 'wrong').length;
+            const scorePct = Math.round(((correct + partial * 0.5) / results.length) * 100);
+
+            document.getElementById('resultPercentText').textContent = `${scorePct}%`;
+            document.getElementById('resCorrect').textContent = correct;
+            document.getElementById('resPartial').textContent = partial;
+            document.getElementById('resWrong').textContent = wrong;
+
+            const circle = document.getElementById('resultScoreCircle');
+            circle.className = scorePct >= 80
+                ? 'w-24 h-24 rounded-full border-4 border-emerald-500 bg-emerald-500/10 flex items-center justify-center mx-auto'
+                : scorePct >= 50
+                    ? 'w-24 h-24 rounded-full border-4 border-amber-500 bg-amber-500/10 flex items-center justify-center mx-auto'
+                    : 'w-24 h-24 rounded-full border-4 border-rose-500 bg-rose-500/10 flex items-center justify-center mx-auto';
+
+            const mistakes = results.filter(r => r.rating !== 'correct');
+            const retryMistakesBtn = document.getElementById('retryMistakesBtn');
+            const mistakesContainer = document.getElementById('mistakesListContainer');
+            const mistakesList = document.getElementById('mistakesList');
+
+            if (mistakes.length > 0) {
+                retryMistakesBtn.classList.remove('hidden');
+                mistakesContainer.classList.remove('hidden');
+                mistakesList.innerHTML = mistakes.map(m => `
+                    <div class="bg-surface-900 border border-surface-800 rounded-xl p-4 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs text-accent-300 font-medium">${escapeHtml(m.question.category || 'Без темы')}</span>
+                            <span class="px-2 py-0.5 rounded text-xs font-medium ${m.rating === 'wrong' ? 'bg-rose-500/15 text-rose-300' : 'bg-amber-500/15 text-amber-300'}">${m.rating === 'wrong' ? 'Не знаю' : 'Частично'}</span>
+                        </div>
+                        <p class="text-sm font-semibold text-white">${escapeHtml(m.question.question)}</p>
+                        <p class="text-xs text-zinc-400"><strong class="text-emerald-400">Эталон:</strong> ${escapeHtml(m.question.answer)}</p>
+                    </div>
+                `).join('');
+            } else {
+                retryMistakesBtn.classList.add('hidden');
+                mistakesContainer.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('exitQuizBtn').addEventListener('click', async () => {
+            const ok = await askConfirm('Завершить тест?', 'Текущий прогресс этого теста будет сброшен.', 'Завершить');
+            if (!ok) return;
+            document.getElementById('quizTabBtn').classList.add('hidden');
+            switchTab('ai-setup');
+        });
+        document.getElementById('retryAllBtn').addEventListener('click', () => startQuiz(quizState.lastRunItems));
+        document.getElementById('retryMistakesBtn').addEventListener('click', () => {
+            const mistakeItems = quizState.results.filter(r => r.rating !== 'correct').map(r => r.question);
+            if (mistakeItems.length) startQuiz(mistakeItems);
+        });
+        document.getElementById('backToSetupBtn').addEventListener('click', () => {
+            document.getElementById('quizTabBtn').classList.add('hidden');
+            switchTab('ai-setup');
+        });
+
+        // =========================================================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // =========================================================================
+        loadData();
+        switchTab('bank');
+        renderQuestions();
+        updateQuizSetupUI();
+    </script>
+</body>
+</html>
